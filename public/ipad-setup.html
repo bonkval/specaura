@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>iPad camera setup · Specaura</title
+  ><style>
+    body {
+      font:
+        16px/1.65 -apple-system,
+        BlinkMacSystemFont,
+        Arial,
+        sans-serif;
+      color: #000;
+      background: #fff;
+      max-width: 630px;
+      margin: 50px auto;
+      padding: 0 24px;
+    }
+    h1 {
+      font-size: 29px;
+      line-height: 1.15;
+      letter-spacing: -1px;
+    }
+    li {
+      margin-bottom: 18px;
+    }
+    a {
+      color: #000;
+    }
+    button,
+    .button {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #000;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    small {
+      font-size: 13px;
+    }
+    code {
+      font-size: 13px;
+    }
+  </style>
+  <h1>Use the camera on your iPad.</h1>
+  <p>Keep your iPad on the same home network as this computer.</p>
+  <ol>
+    <li>
+      <a class="button" href="/specaura-ipad-ca.cer"
+        >Download local certificate</a
+      >
+      <p>Tap Allow when Safari asks to download the profile.</p>
+    </li>
+    <li>
+      Open <b>Settings → Profile Downloaded</b> and install
+      <b>Specaura Local Device Testing</b>. If needed, find it under
+      <b>General → VPN & Device Management</b>.
+    </li>
+    <li>
+      Open <b>Settings → General → About → Certificate Trust Settings</b>.
+      Enable full trust for <b>Specaura Local Device Testing</b>.
+    </li>
+    <li>
+      Return to Safari and
+      <a id="open" class="button">Open the secure showcase</a>. In Try-on, tap
+      <b>Start Camera</b> and allow camera access.
+    </li>
+  </ol>
+  <p>
+    <small
+      >This certificate is only for this local showcase. You can remove the
+      profile from VPN & Device Management after testing. No camera imagery is
+      uploaded. If the computer’s IP changes, rerun
+      <code>npm run setup:ipad</code>.</small
+    >
+  </p>
+  <script>
+    document.getElementById("open").href =
+      "https://" + location.hostname + ":5174";
+  </script>
+</html>
