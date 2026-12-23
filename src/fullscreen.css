@@ -1,0 +1,605 @@
+/* Edge-to-edge showcase; the fitting room retains its Photo Booth chrome. */
+.showcase.mac-desktop,
+.showcase.mac-desktop.is-zoomed {
+  padding: 0;
+  min-height: 100dvh;
+  background: #fff;
+  display: block;
+}
+.showcase .mac-app-window,
+.showcase.is-zoomed .mac-app-window {
+  max-width: none;
+  width: 100%;
+  min-height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+}
+.mac-app-window .show-header {
+  height: 56px;
+  padding: 0 3%;
+  background: #ffffffec;
+  border-bottom: 1px solid #00000008;
+  gap: 17px;
+}
+.mac-app-window .show-brand {
+  box-shadow: none;
+  background: none;
+}
+.mac-app-window .app-window-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.showcase .mac-app-window .reset-show {
+  background: transparent;
+  border: 0;
+  border-radius: 100px;
+  box-shadow: none;
+  padding: 8px 12px;
+  font-size: 11px;
+}
+.showcase .mac-app-window .reset-show:hover {
+  background: #f5f5f7;
+}
+.mac-app-window .phase-nav {
+  height: 56px;
+  padding: 9px 3%;
+  gap: 12px;
+  background: #fff;
+  box-shadow: inset 0 -1px #00000010;
+  align-items: center;
+}
+.mac-app-window .phase-nav button {
+  padding: 8px 15px;
+  border-radius: 100px;
+  font-size: 12px;
+  line-height: 1.2;
+  border: 0;
+  box-shadow: none;
+  font-weight: 500;
+  gap: 7px;
+}
+.mac-app-window .phase-nav button > span {
+  font-size: 9px;
+}
+.mac-app-window .phase-nav button[aria-current] {
+  background: #000;
+  color: #fff;
+  box-shadow: none;
+  border: 0;
+  font-weight: 550;
+}
+.mac-app-window .phase-nav button[aria-current] > span {
+  color: #fff;
+}
+.mac-app-window .phase-nav button:hover {
+  background: #f5f5f7;
+}
+.mac-app-window .phase-nav button[aria-current]:hover {
+  background: #1d1d1f;
+}
+.mac-app-window .show-main {
+  width: 100%;
+  max-width: none;
+  padding: 28px 5% 0;
+  margin: 0;
+}
+.mac-app-window .show-title {
+  margin-bottom: 24px;
+}
+.mac-app-window .show-title > span {
+  font-size: 10px;
+  font-weight: 500;
+}
+.mac-app-window .show-title h1 {
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 8px 0 10px;
+}
+.mac-app-window .show-title > p {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 450;
+}
+.mac-app-window .module-stage {
+  min-height: max(440px, calc(100dvh - 340px));
+  border: 0;
+  border-radius: 20px;
+  box-shadow: none;
+  overflow: hidden;
+  background: #fafafa;
+}
+.mac-app-window .browse-module,
+.mac-app-window .tryon-module,
+.mac-app-window .split-module,
+.mac-app-window .preparation-module,
+.mac-app-window .aftercare-module {
+  min-height: inherit;
+}
+.mac-app-window .browse-module {
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+}
+.mac-app-window .browse-module .stage-toolbar {
+  flex-shrink: 0;
+  background: transparent;
+  border-bottom: 1px solid #00000006;
+  height: 62px;
+  margin: 0 34px;
+}
+.mac-app-window .frame-display {
+  flex: 1;
+  background: #fafafa;
+  min-height: 210px;
+  height: auto;
+}
+.mac-app-window .frame-display > .frame-3d {
+  height: clamp(210px, 25vh, 350px);
+  width: 78%;
+  max-width: 1000px;
+}
+.mac-app-window .frame-caption {
+  margin: 4px 38px 25px;
+  flex-shrink: 0;
+}
+.mac-app-window .frame-caption h2 {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+.mac-app-window .frame-caption p {
+  font-size: 12px;
+}
+.mac-app-window .thumbnail-strip {
+  flex-shrink: 0;
+  background: #fff;
+  padding: 17px 25px;
+  border: 0;
+  gap: 13px;
+}
+.mac-app-window .thumbnail-strip > button {
+  border: 0;
+  background: #f5f5f7;
+  border-radius: 13px;
+  box-shadow: none;
+  padding: 11px 16px;
+  transition:
+    box-shadow 0.16s,
+    background 0.16s;
+}
+.mac-app-window .thumbnail-strip > button.focused {
+  border: 0;
+  box-shadow: inset 0 0 0 1.5px #000;
+  background: #fff;
+}
+.mac-app-window .thumbnail-strip span {
+  font-size: 10px;
+}
+.mac-app-window .tryon-module {
+  grid-template-columns: 1.05fr 1fr;
+  background: #fff;
+  gap: 0;
+}
+.mac-app-window .tryon-art {
+  background: #f5f5f7;
+  border-radius: 20px;
+  position: relative;
+  min-height: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mac-app-window .tryon-glasses {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: 100%;
+  max-width: 700px;
+  margin-top: -15px;
+}
+.mac-app-window .tryon-glasses .frame-3d {
+  width: 100%;
+  height: clamp(230px, 35vh, 410px);
+}
+.tryon-product-caption {
+  position: absolute;
+  bottom: 35px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.3px;
+  color: #000;
+  pointer-events: none;
+}
+.tryon-product-caption > span {
+  display: block;
+  margin-top: 7px;
+  font-size: 11px;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+.mac-app-window .tryon-caption {
+  padding: 50px 12%;
+  align-items: flex-start;
+  justify-content: center;
+}
+.mac-app-window .tryon-caption h2 {
+  font-size: clamp(29px, 3vw, 43px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 0 0 15px;
+  max-width: 360px;
+}
+.mac-app-window .tryon-caption > p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 28px;
+}
+.showcase .mac-app-window .primary {
+  border-radius: 100px;
+  padding: 12px 24px;
+  min-height: 43px;
+  background: #000;
+  border: 1px solid #000;
+  color: #fff;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  transition:
+    background 0.16s,
+    transform 0.1s;
+}
+.showcase .mac-app-window .primary:hover {
+  background: #252525;
+  box-shadow: none;
+  color: #fff;
+}
+.showcase .mac-app-window .primary:active {
+  background: #000;
+  box-shadow: none;
+  transform: scale(0.98);
+}
+.showcase .mac-app-window .secondary {
+  border-radius: 100px;
+  padding: 11px 21px;
+  min-height: 41px;
+  background: #fff;
+  border: 1px solid #00000030;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 500;
+}
+.showcase .mac-app-window .secondary:hover {
+  background: #f5f5f7;
+}
+.showcase .mac-app-window .text-button {
+  font-size: 12px;
+  font-weight: 500;
+  background: transparent;
+  border-radius: 100px;
+  box-shadow: none;
+}
+.showcase .mac-app-window .tryon-caption > .primary {
+  padding: 13px 29px;
+  font-size: 14px;
+  min-height: 46px;
+}
+.showcase .mac-app-window .tryon-caption > .text-button {
+  margin-top: 18px;
+  font-size: 13px;
+  padding: 6px 0;
+}
+.mac-app-window .pill-switch {
+  border: 0;
+  background: #ececee;
+  padding: 3px;
+  box-shadow: none;
+  border-radius: 100px;
+  gap: 2px;
+}
+.mac-app-window .pill-switch button {
+  border: 0;
+  border-radius: 100px;
+  box-shadow: none;
+  padding: 7px 15px;
+  font-size: 11px;
+  background: transparent;
+  color: #000;
+}
+.mac-app-window .pill-switch button.active {
+  background: #fff;
+  color: #000;
+  box-shadow: none;
+}
+.mac-app-window .quote-options > button {
+  border-radius: 16px;
+  border-color: #00000015;
+  box-shadow: none;
+  background: #fff;
+}
+.mac-app-window .quote-options > button.chosen-quote {
+  border-color: #000;
+  box-shadow: inset 0 0 0 0.5px #000;
+}
+.mac-app-window .comparison-frames {
+  flex: 1;
+  align-items: center;
+}
+.mac-app-window .compare-module {
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+}
+.mac-app-window .compare-actions {
+  padding: 22px 35px;
+}
+.mac-app-window .clinical-module,
+.mac-app-window .pickup-module,
+.mac-app-window .security-stage {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #00000010;
+  border-radius: 20px;
+  min-height: inherit;
+}
+.mac-app-window .order-visual,
+.mac-app-window .preparation-visual,
+.mac-app-window .care-visual {
+  background: #f5f5f7;
+}
+.mac-app-window .receipt,
+.mac-app-window .quality-list,
+.mac-app-window .service-editor {
+  background: #fff;
+}
+.mac-app-window .custom-check {
+  border-radius: 50%;
+}
+.mac-app-window input:not([type="checkbox"]):not([type="range"]),
+.mac-app-window textarea {
+  box-shadow: none;
+  border-color: #00000024;
+  border-radius: 12px;
+}
+.mac-app-window .phase-footer {
+  padding: 15px 2px 18px;
+  min-height: 52px;
+}
+.mac-app-window .phase-footer > .text-button {
+  font-size: 11px;
+}
+.desktop-restore {
+  min-height: 100dvh;
+}
+@media (min-width: 1500px) and (min-height: 850px) {
+  .showcase.mac-desktop {
+    padding: 0;
+  }
+  .mac-app-window .show-main {
+    max-width: none;
+    padding: 35px 6% 0;
+  }
+  .mac-app-window .module-stage {
+    min-height: calc(100dvh - 355px);
+  }
+  .mac-app-window .show-title h1 {
+    font-size: 46px;
+  }
+  .mac-app-window .show-title {
+    margin-bottom: 27px;
+  }
+  .mac-app-window .phase-footer {
+    padding-bottom: 20px;
+  }
+}
+@media (max-width: 1100px) {
+  .showcase.mac-desktop {
+    padding: 0;
+  }
+  .mac-app-window .phase-nav {
+    height: 53px;
+    padding: 8px 20px;
+    gap: 7px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mac-app-window .phase-nav button {
+    padding: 8px 12px;
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+  .mac-app-window .show-main {
+    padding: 25px 4% 0;
+  }
+  .mac-app-window .show-title h1 {
+    font-size: 36px;
+  }
+  .mac-app-window .tryon-caption {
+    padding: 35px 10%;
+  }
+  .mac-app-window .tryon-caption h2 {
+    font-size: 32px;
+  }
+}
+@media (max-width: 650px) {
+  .showcase.mac-desktop,
+  .showcase.mac-desktop.is-zoomed {
+    padding: 0;
+    min-height: 100dvh;
+  }
+  .showcase .mac-app-window {
+    min-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .mac-app-window .show-header {
+    height: 52px;
+    padding: 0 17px;
+  }
+  .mac-app-window .phase-nav {
+    height: 52px;
+    padding: 8px 14px;
+    gap: 6px;
+  }
+  .mac-app-window .phase-nav button {
+    padding: 8px 11px;
+    font-size: 10px;
+  }
+  .mac-app-window .show-main {
+    padding: 27px 18px 0;
+  }
+  .mac-app-window .show-title {
+    margin-bottom: 23px;
+  }
+  .mac-app-window .show-title h1 {
+    font-size: 33px;
+    margin: 8px 0 10px;
+  }
+  .mac-app-window .show-title > p {
+    font-size: 12px;
+  }
+  .mac-app-window .module-stage {
+    min-height: 0;
+    border-radius: 16px;
+  }
+  .mac-app-window .browse-module,
+  .mac-app-window .tryon-module,
+  .mac-app-window .split-module,
+  .mac-app-window .preparation-module,
+  .mac-app-window .aftercare-module {
+    min-height: 0;
+  }
+  .mac-app-window .browse-module .stage-toolbar {
+    margin: 0 15px;
+    height: 58px;
+  }
+  .mac-app-window .pill-switch button {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+  .mac-app-window .frame-display {
+    height: 220px;
+    min-height: 220px;
+  }
+  .mac-app-window .frame-display > .frame-3d {
+    height: 210px;
+    width: 100%;
+  }
+  .mac-app-window .frame-caption {
+    margin: 13px 22px 21px;
+  }
+  .mac-app-window .frame-caption h2 {
+    font-size: 21px;
+  }
+  .mac-app-window .frame-caption p {
+    font-size: 9px;
+  }
+  .mac-app-window .thumbnail-strip {
+    padding: 15px 0;
+    gap: 9px;
+  }
+  .mac-app-window .thumbnail-strip > button {
+    padding: 9px 10px;
+    min-width: 97px;
+    width: 97px;
+    border-radius: 11px;
+  }
+  .mac-app-window .thumbnail-strip span {
+    font-size: 9px;
+  }
+  .mac-app-window .tryon-module {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .mac-app-window .tryon-art {
+    height: 305px;
+    min-height: 305px;
+    border-radius: 16px;
+  }
+  .mac-app-window .tryon-glasses {
+    width: 100%;
+    margin-top: -30px;
+    max-width: 400px;
+  }
+  .mac-app-window .tryon-glasses .frame-3d {
+    height: 230px;
+  }
+  .tryon-product-caption {
+    bottom: 25px;
+    font-size: 13px;
+  }
+  .tryon-product-caption > span {
+    font-size: 10px;
+    margin-top: 5px;
+  }
+  .mac-app-window .tryon-caption {
+    padding: 31px 15px 30px;
+    align-items: center;
+    text-align: center;
+  }
+  .mac-app-window .tryon-caption h2 {
+    font-size: 31px;
+    max-width: none;
+    margin-bottom: 12px;
+  }
+  .mac-app-window .tryon-caption > p {
+    font-size: 12px;
+    margin-bottom: 23px;
+  }
+  .showcase .mac-app-window .primary {
+    padding: 11px 22px;
+    min-height: 42px;
+    font-size: 12px;
+  }
+  .showcase .mac-app-window .tryon-caption > .primary {
+    font-size: 13px;
+    padding: 12px 29px;
+  }
+  .showcase .mac-app-window .tryon-caption > .text-button {
+    font-size: 12px;
+    margin-top: 12px;
+  }
+  .showcase .mac-app-window .text-button {
+    font-size: 10px;
+  }
+  .mac-app-window .compare-actions {
+    padding: 20px 18px;
+    gap: 10px;
+  }
+  .mac-app-window .compare-actions > .primary {
+    padding: 11px 19px;
+    font-size: 11px;
+  }
+  .mac-app-window .clinical-module,
+  .mac-app-window .pickup-module,
+  .mac-app-window .security-stage {
+    min-height: 0;
+    border-radius: 16px;
+  }
+  .mac-app-window .phase-footer {
+    padding: 17px 0 22px;
+  }
+  .mac-app-window .phase-footer > .text-button {
+    font-size: 10px;
+  }
+  .mac-app-window .phase-footer > .text-button:last-child {
+    min-width: 105px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase .mac-app-window .primary {
+    transition: none;
+  }
+  .showcase .mac-app-window .primary:active {
+    transform: none;
+  }
+}
