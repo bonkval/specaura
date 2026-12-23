@@ -1,0 +1,142 @@
+.mac-app-window .tryon-art.tryon-animated {
+  background: #f1f6f4;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+}
+.ar-illustration {
+  width: 100%;
+  height: max(440px, calc(100dvh - 340px));
+  position: relative;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    #fff 0,
+    #f4f8f6 58%,
+    #edf5f2 100%
+  );
+}
+.ar-avatar-stage {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.ar-avatar-stage > canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ar-session-label {
+  position: absolute;
+  left: 25px;
+  top: 23px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 550;
+  color: var(--study-ink);
+  pointer-events: none;
+}
+.ar-session-label > i {
+  height: 5px;
+  width: 5px;
+  background: var(--study-accent);
+  border-radius: 50%;
+}
+.ar-illustration-footer {
+  position: absolute;
+  left: 23px;
+  right: 23px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.ar-style-picker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border: 1px solid #ffffffb0;
+  background: #ffffffbd;
+  backdrop-filter: blur(12px);
+  border-radius: 100px;
+  box-shadow: 0 2px 8px #12353906;
+}
+.showcase .ar-style-picker > button {
+  padding: 4px;
+  border: 1px solid transparent;
+  background: none;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+}
+.ar-style-picker > button > span {
+  width: 13px;
+  height: 13px;
+  display: block;
+  border-radius: 50%;
+}
+.showcase .ar-style-picker > button[aria-pressed="true"] {
+  border-color: var(--study-accent);
+  background: #fff;
+}
+.showcase .ar-motion-toggle {
+  width: 33px;
+  height: 33px;
+  min-width: 33px;
+  padding: 0;
+  border: 1px solid #ffffffc0;
+  background: #ffffffbd;
+  backdrop-filter: blur(12px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px #12353906;
+  color: var(--study-ink);
+}
+.ar-fallback {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--study-ink);
+}
+@media (min-width: 1500px) and (min-height: 850px) {
+  .ar-illustration {
+    height: calc(100dvh - 355px);
+  }
+}
+@media (max-width: 650px) {
+  .mac-app-window .tryon-art.tryon-animated {
+    height: 350px;
+    min-height: 350px;
+  }
+  .ar-illustration {
+    height: 350px;
+  }
+  .ar-session-label {
+    left: 18px;
+    top: 18px;
+    font-size: 9px;
+  }
+  .ar-illustration-footer {
+    left: 16px;
+    right: 16px;
+    bottom: 15px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ar-style-picker,
+  .showcase .ar-motion-toggle {
+    background: #fff;
+    backdrop-filter: none;
+  }
+}
