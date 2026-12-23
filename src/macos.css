@@ -1,0 +1,879 @@
+/* Window materials and controls; content remains high-contrast black on white. */
+.showcase.mac-desktop {
+  padding: 22px 28px;
+  min-height: 100vh;
+  background: #f0f1f3;
+  color: #000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.mac-app-window {
+  width: 100%;
+  max-width: 1400px;
+  min-height: calc(100vh - 44px);
+  background: #fff;
+  border: 1px solid #00000024;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 22px 65px #18202d16,
+    0 3px 12px #18202d0b;
+  position: relative;
+}
+.mac-desktop.is-zoomed {
+  padding: 0;
+}
+.is-zoomed .mac-app-window {
+  max-width: none;
+  min-height: 100vh;
+  border-radius: 0;
+  border: 0;
+}
+.mac-app-window .show-header {
+  height: 58px;
+  padding: 0 19px;
+  max-width: none;
+  justify-content: flex-start;
+  gap: 17px;
+  background: linear-gradient(180deg, #f9f9fae8, #eeeff1ed);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #00000013;
+  position: relative;
+}
+.showcase .traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 26px;
+}
+.showcase button.traffic {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #00000015;
+  box-shadow: inset 0 1px 1px #ffffff25;
+  line-height: 1;
+  background: none;
+  transition: none;
+}
+.showcase button.traffic.close {
+  background: #ff5f57;
+}
+.showcase button.traffic.minimize {
+  background: #febc2e;
+}
+.showcase button.traffic.zoom {
+  background: #28c840;
+}
+.showcase .traffic svg {
+  opacity: 0;
+  stroke: #000;
+  stroke-width: 2.1;
+  transition: opacity 0.12s;
+}
+.showcase .traffic-lights:hover svg,
+.showcase .traffic:focus-visible svg {
+  opacity: 0.65;
+}
+.showcase button.traffic:active {
+  filter: brightness(0.9);
+  transform: none;
+}
+.mac-app-window .show-brand {
+  width: 42px;
+  height: 41px;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px #00000008;
+  flex-shrink: 0;
+}
+.mac-app-window .show-brand > img {
+  width: 42px;
+  height: 38px;
+  object-fit: contain;
+}
+.app-window-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: #000;
+  pointer-events: none;
+}
+.mac-app-window .reset-show {
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid #00000017;
+  background: #ffffffba;
+  padding: 6px 10px;
+  border-radius: 6px;
+  gap: 6px;
+  box-shadow: 0 1px 2px #00000005;
+}
+.mac-app-window .reset-show svg {
+  width: 12px;
+  height: 12px;
+}
+.mac-app-window .phase-nav {
+  margin: 0;
+  padding: 11px 24px 12px;
+  max-width: none;
+  height: 60px;
+  gap: 4px;
+  border: 0;
+  background: #f8f8fa;
+  justify-content: space-between;
+  box-shadow: inset 0 -1px #0000000b;
+}
+.mac-app-window .phase-nav button {
+  font-size: 11px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  gap: 7px;
+  font-weight: 500;
+  color: #000;
+  background: transparent;
+  border: 1px solid transparent;
+  line-height: 1.4;
+}
+.mac-app-window .phase-nav button > span {
+  font-size: 9px;
+  color: #000;
+  font-weight: 450;
+}
+.mac-app-window .phase-nav button[aria-current] {
+  background: #fff;
+  color: #000;
+  border-color: #00000010;
+  box-shadow:
+    0 1px 3px #00000010,
+    0 0 0 1px #00000003;
+  font-weight: 600;
+}
+.mac-app-window .phase-nav button[aria-current] > span {
+  color: #000;
+}
+.mac-app-window .phase-nav button:after {
+  display: none;
+}
+.mac-app-window .phase-nav button:hover {
+  background: #fff;
+}
+.mac-app-window .show-main {
+  max-width: 1220px;
+  padding: 23px 32px 0;
+}
+.mac-app-window .show-title {
+  text-align: left;
+  margin-bottom: 20px;
+  position: relative;
+}
+.mac-app-window .show-title > span {
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.mac-app-window .show-title h1 {
+  font-size: 31px;
+  letter-spacing: -1.1px;
+  font-weight: 650;
+  line-height: 1.15;
+  margin: 6px 0 7px;
+}
+.mac-app-window .show-title > p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #000;
+}
+.mac-app-window .module-stage {
+  border-radius: 11px;
+  border: 1px solid #00000014;
+  box-shadow: 0 2px 7px #00000003;
+  min-height: 440px;
+}
+.showcase .mac-app-window .primary {
+  background: linear-gradient(#29292b, #090909);
+  color: #fff;
+  border: 1px solid #000;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px #ffffff15,
+    0 1px 2px #00000014;
+  padding: 9px 17px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.showcase .mac-app-window .primary:hover {
+  background: #242424;
+  color: #fff;
+}
+.showcase .mac-app-window .primary:active {
+  background: #000;
+  color: #fff;
+  box-shadow: inset 0 1px 3px #00000050;
+}
+.showcase .mac-app-window .secondary {
+  background: linear-gradient(#fff, #f9f9fa);
+  border: 1px solid #00000025;
+  border-radius: 7px;
+  padding: 9px 15px;
+  box-shadow: 0 1px 2px #00000008;
+  font-size: 11px;
+}
+.showcase .mac-app-window .text-button {
+  font-size: 11px;
+  font-weight: 500;
+}
+.mac-app-window .pill-switch {
+  border-radius: 7px;
+  padding: 2px;
+  background: #eeeeef;
+  border: 1px solid #00000005;
+  gap: 2px;
+}
+.mac-app-window .pill-switch button {
+  border-radius: 5px;
+  background: transparent;
+  color: #000;
+  padding: 5px 13px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.mac-app-window .pill-switch button.active {
+  background: #fff;
+  color: #000;
+  box-shadow:
+    0 1px 3px #00000015,
+    0 0 0 1px #00000005;
+}
+.mac-app-window .stage-toolbar {
+  height: 56px;
+  margin: 0 28px;
+  border-color: #0000000b;
+}
+.mac-app-window .cycle {
+  background: #f5f5f7;
+  border: 1px solid #00000005;
+  width: 31px;
+  height: 31px;
+  color: #000;
+  box-shadow: 0 1px 2px #00000004;
+}
+.mac-app-window .frame-caption h2 {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+.mac-app-window .frame-caption p {
+  font-size: 11px;
+}
+.mac-app-window .frame-caption b {
+  font-size: 17px;
+}
+.mac-app-window .thumbnail-strip {
+  background: #f9f9fa;
+  border-top: 1px solid #0000000b;
+  padding: 14px 25px;
+  gap: 10px;
+}
+.mac-app-window .thumbnail-strip > button {
+  background: #fff;
+  border: 1px solid #00000012;
+  box-shadow: 0 1px 2px #00000003;
+  border-radius: 8px;
+  padding: 8px 13px 7px;
+}
+.mac-app-window .thumbnail-strip > button.focused {
+  border-color: #000;
+  box-shadow: 0 0 0 1px #0000000a;
+}
+.mac-app-window .thumbnail-strip span {
+  font-size: 9px;
+  font-weight: 450;
+}
+.mac-app-window .quote-options > button {
+  border-radius: 8px;
+}
+.mac-app-window .quote-options > button.chosen-quote {
+  box-shadow: none;
+  border-color: #000;
+}
+.mac-app-window .comparison-frames h3 {
+  font-size: 13px;
+}
+.mac-app-window .comparison-frames p {
+  font-size: 10px;
+}
+.mac-app-window .comparison-frames b {
+  font-size: 11px;
+}
+.mac-app-window .status-label {
+  border: 1px solid #00000017;
+  border-radius: 5px;
+  font-size: 10px;
+  background: #f7f7f9;
+}
+.mac-app-window .order-visual,
+.mac-app-window .preparation-visual,
+.mac-app-window .care-visual {
+  background: #f8f8fa;
+}
+.mac-app-window input:not([type="checkbox"]):not([type="range"]),
+.mac-app-window textarea {
+  border: 1px solid #00000025;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 2px #00000003;
+}
+.mac-app-window .custom-check {
+  border-radius: 4px;
+}
+.mac-app-window .quality-item {
+  font-size: 12px;
+}
+.mac-app-window .round-symbol {
+  border-radius: 16px;
+  background: #f8f8fa;
+  border-color: #00000014;
+}
+.mac-app-window .round-symbol.warning {
+  border-style: solid;
+}
+.mac-app-window .phase-footer {
+  padding: 17px 2px 18px;
+  position: relative;
+}
+.mac-app-window .phase-dots {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 7px;
+}
+.desktop-restore {
+  min-height: calc(100vh - 44px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.desktop-restore > button {
+  background: #ffffffd9;
+  border: 1px solid #00000016;
+  box-shadow: 0 10px 40px #00000009;
+  border-radius: 18px;
+  padding: 22px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-size: 13px;
+  color: #000;
+}
+.desktop-restore img {
+  width: 90px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+/* Photo Booth: silver title bar, black viewfinder, filmstrip, red shutter. */
+.showcase .photobooth-window {
+  width: 820px;
+  max-height: 95vh;
+  border-radius: 12px;
+  border: 1px solid #0000004a;
+  background: #ececee;
+  box-shadow:
+    0 30px 100px #00000036,
+    0 1px 5px #00000022;
+  overflow: hidden;
+}
+.showcase .photobooth-window.camera-zoomed {
+  width: min(1250px, 96vw);
+}
+.showcase .photobooth-window .window-bar {
+  height: 44px;
+  padding: 0 15px;
+  background: linear-gradient(#f5f5f6, #e2e2e5);
+  border-bottom: 1px solid #00000021;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.showcase .photobooth-window .window-bar > b {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 600;
+  font-size: 12px;
+  color: #000;
+  letter-spacing: -0.2px;
+}
+.camera-toolbar-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  width: 24px;
+}
+.showcase .photobooth-window .camera-preview {
+  width: 100%;
+  height: min(49vh, 520px);
+  background: #111;
+  max-height: 49vh;
+  aspect-ratio: auto;
+  border-bottom: 1px solid #00000080;
+}
+.showcase .photobooth-window.camera-zoomed .camera-preview {
+  height: 61vh;
+  max-height: 61vh;
+}
+.showcase .photobooth-window .camera-intro {
+  background: #111;
+  color: #fff;
+}
+.showcase .photobooth-window .camera-intro > svg {
+  stroke-width: 1;
+  width: 45px;
+  height: 45px;
+  opacity: 0.65;
+}
+.showcase .photobooth-window .camera-intro h2 {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  margin: 17px 0 0;
+  color: #fff;
+}
+.showcase .photobooth-window .camera-status {
+  background: #00000099;
+  color: #fff;
+  font-size: 10px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  bottom: 12px;
+  max-width: 90%;
+}
+.showcase .photobooth-window .photobooth-filmstrip {
+  background: #202022;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid #ffffff0a;
+  border-bottom: 1px solid #00000070;
+  overflow-x: auto;
+}
+.showcase .photobooth-filmstrip button {
+  background: #f9f9fa;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  padding: 5px 12px 7px;
+  min-width: 115px;
+  width: 125px;
+  box-shadow: 0 2px 3px #00000030;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.showcase .photobooth-filmstrip button.selected {
+  border-color: #fff;
+  outline: 2px solid #777;
+  outline-offset: 1px;
+  box-shadow: 0 2px 3px #00000030;
+}
+.showcase .photobooth-filmstrip .frame-3d {
+  height: 31px;
+  max-height: none;
+  filter: none;
+}
+.showcase .photobooth-filmstrip span {
+  color: #000;
+  font-size: 9px;
+  font-weight: 500;
+  margin: 0;
+}
+.photobooth-controls {
+  background: linear-gradient(#f5f5f6, #dedee2);
+  padding: 13px 22px 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 103px;
+}
+.showcase .photobooth-done {
+  justify-self: start;
+  font-size: 11px;
+  color: #000;
+  background: linear-gradient(#fff, #fafafa);
+  border: 1px solid #00000025;
+  border-radius: 6px;
+  padding: 5px 15px;
+  box-shadow: 0 1px 2px #0000000b;
+}
+.showcase .shutter-control {
+  justify-self: center;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 7px;
+  min-width: 75px;
+  color: #000;
+}
+.showcase .shutter-control:hover,
+.showcase .shutter-control:active {
+  background: none;
+  transform: none;
+}
+.shutter-ring {
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: linear-gradient(#fff, #f6f6f7);
+  border: 1px solid #00000030;
+  box-shadow:
+    0 2px 4px #00000018,
+    inset 0 1px #fff;
+  display: grid;
+  place-items: center;
+}
+.shutter-ring > span {
+  width: 35px;
+  height: 35px;
+  display: block;
+  border: 1px solid #a51416;
+  background: linear-gradient(#fa4b4e, #d9272b);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 2px #ffffff55,
+    0 1px 2px #00000015;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.shutter-control:hover .shutter-ring > span {
+  background: #e63236;
+}
+.shutter-control:active .shutter-ring > span {
+  transform: scale(0.93);
+  box-shadow: inset 0 2px 4px #00000020;
+}
+.is-recording .shutter-ring > span {
+  width: 23px;
+  height: 23px;
+  border-radius: 5px;
+  background: #dc3034;
+  box-shadow: none;
+}
+.shutter-caption {
+  font-size: 10px;
+  font-weight: 500;
+  color: #000;
+  line-height: 1.2;
+}
+.camera-current-frame {
+  font-size: 10px;
+  justify-self: end;
+  color: #000;
+}
+.camera-restore {
+  position: fixed;
+  bottom: 23px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 7px;
+  background: #f5f5f7ec;
+  backdrop-filter: blur(18px);
+  border: 1px solid #00000020;
+  box-shadow: 0 10px 35px #00000020;
+  border-radius: 11px;
+  z-index: 45;
+}
+.showcase .camera-restore button {
+  background: #fff;
+  border: 1px solid #00000015;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-size: 12px;
+  color: #000;
+}
+.showcase .camera-restore button:last-child {
+  padding: 7px;
+}
+.showcase .modal-backdrop {
+  background: #17191e44;
+  backdrop-filter: blur(8px);
+}
+@media (min-width: 1500px) and (min-height: 850px) {
+  .showcase.mac-desktop {
+    padding: 35px 55px;
+  }
+  .mac-app-window {
+    min-height: calc(100vh - 70px);
+  }
+  .mac-app-window .show-main {
+    padding-top: 35px;
+    max-width: 1260px;
+  }
+  .mac-app-window .show-title h1 {
+    font-size: 35px;
+  }
+  .mac-app-window .module-stage {
+    min-height: 500px;
+  }
+  .mac-app-window .phase-footer {
+    padding-bottom: 24px;
+  }
+}
+@media (max-width: 1100px) {
+  .showcase.mac-desktop {
+    padding: 15px;
+  }
+  .mac-app-window {
+    min-height: calc(100vh - 30px);
+  }
+  .mac-app-window .phase-nav {
+    padding: 9px 16px;
+    gap: 3px;
+    height: 55px;
+  }
+  .mac-app-window .phase-nav button {
+    padding: 6px 8px;
+    font-size: 10px;
+    gap: 5px;
+  }
+  .mac-app-window .phase-nav button > span {
+    font-size: 8px;
+  }
+  .mac-app-window .show-main {
+    padding: 22px 24px 0;
+  }
+  .mac-app-window .show-title h1 {
+    font-size: 29px;
+  }
+}
+@media (max-width: 650px) {
+  .showcase.mac-desktop {
+    padding: 9px;
+  }
+  .mac-app-window {
+    min-height: calc(100vh - 18px);
+    border-radius: 11px;
+  }
+  .mac-app-window .show-header {
+    height: 51px;
+    padding: 0 13px;
+    gap: 12px;
+  }
+  .mac-app-window .show-brand {
+    width: 34px;
+    height: 33px;
+  }
+  .mac-app-window .show-brand > img {
+    width: 34px;
+    height: 30px;
+  }
+  .app-window-title {
+    font-size: 11px;
+  }
+  .mac-app-window .reset-show {
+    font-size: 0;
+    padding: 6px;
+    gap: 0;
+  }
+  .mac-app-window .reset-show svg {
+    width: 13px;
+    height: 13px;
+  }
+  .showcase .traffic-lights {
+    gap: 7px;
+  }
+  .showcase button.traffic {
+    width: 11px;
+    height: 11px;
+    min-width: 11px;
+  }
+  .mac-app-window .phase-nav {
+    height: 53px;
+    overflow: auto;
+    padding: 10px 13px;
+    gap: 7px;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+  .mac-app-window .phase-nav button {
+    font-size: 10px;
+    padding: 6px 9px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .mac-app-window .phase-nav button > span {
+    font-size: 8px;
+  }
+  .mac-app-window .show-main {
+    padding: 23px 12px 0;
+  }
+  .mac-app-window .show-title {
+    margin-bottom: 19px;
+  }
+  .mac-app-window .show-title h1 {
+    font-size: 27px;
+    letter-spacing: -0.8px;
+  }
+  .mac-app-window .show-title > span {
+    font-size: 9px;
+  }
+  .mac-app-window .show-title > p {
+    font-size: 11px;
+    max-width: none;
+    margin: 0;
+  }
+  .mac-app-window .module-stage {
+    min-height: 0;
+    border-radius: 8px;
+  }
+  .mac-app-window .stage-toolbar {
+    margin: 0 14px;
+    height: 55px;
+  }
+  .mac-app-window .pill-switch button {
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+  .mac-app-window .frame-caption {
+    margin: 17px 19px;
+  }
+  .mac-app-window .frame-caption h2 {
+    font-size: 20px;
+  }
+  .mac-app-window .frame-caption p {
+    font-size: 9px;
+  }
+  .mac-app-window .frame-caption b {
+    font-size: 15px;
+  }
+  .mac-app-window .thumbnail-strip {
+    padding: 12px 11px;
+    gap: 7px;
+    justify-content: flex-start;
+  }
+  .mac-app-window .thumbnail-strip > button {
+    padding: 7px;
+    min-width: 91px;
+    width: 91px;
+  }
+  .mac-app-window .thumbnail-strip span {
+    font-size: 8px;
+  }
+  .mac-app-window .phase-footer {
+    padding: 16px 0 18px;
+    gap: 7px;
+  }
+  .mac-app-window .phase-footer > .text-button {
+    font-size: 9px;
+    min-width: 85px;
+  }
+  .mac-app-window .phase-dots {
+    gap: 4px;
+  }
+  .mac-app-window .phase-dots > button {
+    width: 3px;
+    height: 3px;
+    min-width: 3px;
+  }
+  .mac-app-window .phase-dots > button.current {
+    width: 9px;
+  }
+  .showcase .mac-app-window .primary {
+    font-size: 11px;
+    padding: 9px 13px;
+  }
+  .showcase .photobooth-window {
+    border-radius: 10px;
+  }
+  .showcase .photobooth-window .window-bar {
+    height: 41px;
+    padding: 0 12px;
+  }
+  .showcase .photobooth-window .window-bar > b {
+    font-size: 11px;
+  }
+  .showcase .photobooth-window .camera-preview {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4/3;
+  }
+  .showcase .photobooth-window .photobooth-filmstrip {
+    justify-content: flex-start;
+    padding: 11px;
+    gap: 9px;
+  }
+  .showcase .photobooth-filmstrip button {
+    min-width: 99px;
+    width: 99px;
+    padding: 5px 9px;
+  }
+  .showcase .photobooth-filmstrip span {
+    font-size: 8px;
+  }
+  .photobooth-controls {
+    padding: 12px 14px 10px;
+    min-height: 102px;
+  }
+  .camera-current-frame {
+    font-size: 9px;
+  }
+  .showcase .photobooth-done {
+    padding: 5px 10px;
+    font-size: 10px;
+  }
+  .shutter-ring {
+    width: 45px;
+    height: 45px;
+  }
+  .shutter-ring > span {
+    width: 32px;
+    height: 32px;
+  }
+  .shutter-caption {
+    font-size: 9px;
+  }
+  .showcase .photobooth-window .camera-status {
+    font-size: 8px;
+  }
+  .desktop-restore {
+    min-height: calc(100vh - 18px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .mac-app-window .show-header {
+    background: #f3f3f5;
+    backdrop-filter: none;
+  }
+  .camera-restore {
+    background: #f5f5f7;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase .traffic svg,
+  .shutter-ring > span {
+    transition: none;
+  }
+}
