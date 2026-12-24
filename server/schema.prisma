@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Staff {
+  id       String @id
+  role     String
+  password String
+  lastOtp  BigInt @default(0)
+}
+
+model Session {
+  id      String   @id
+  actor   String
+  expires DateTime
+}
+
+model Frame {
+  id          Int     @id
+  active      Boolean @default(true)
+  product     Json
+  stock       Int
+  progressive Boolean
+  version     Int     @default(1)
+}
+
+model Receipt {
+  id       String   @id
+  supplier String
+  frame    Int
+  quantity Int
+  at       DateTime @default(now())
+}
+
+model Patient {
+  id      String   @id
+  owner   String
+  tasks   String[]
+  version Int      @default(1)
+  name    String
+}
+
+model Sale {
+  id            String    @id
+  patient       String
+  frame         Int
+  total         Int
+  paid          Int       @default(0)
+  version       Int       @default(1)
+  rx            Int       @default(0)
+  material      Int       @default(1)
+  clinical      Boolean   @default(false)
+  paymentReview Boolean   @default(false)
+  accepted      Boolean   @default(false)
+  allocated     Boolean   @default(false)
+  work          Boolean   @default(false)
+  quality       Boolean   @default(false)
+  released      Boolean   @default(false)
+  token         String?   @unique
+  expiry        DateTime?
+}
+
+model Revision {
+  id      Int      @id @default(autoincrement())
+  subject String
+  kind    String
+  version Int
+  data    Json
+  at      DateTime @default(now())
+
+  @@unique([subject, kind, version])
+}
+
+model Policy {
+  id      Int  @id
+  version Int
+  matrix  Json
+}
+
+model Payment {
+  id     String   @id
+  sale   String
+  amount Int
+  source String
+  at     DateTime @default(now())
+}
+
+model Intent {
+  id      String   @id
+  sale    String
+  amount  Int
+  expires DateTime
+  used    Boolean  @default(false)
+}
+
+model Event {
+  id String @id
+}
+
+model Review {
+  id     Int    @id @default(autoincrement())
+  event  String
+  reason String
+}
+
+model Passport {
+  owner String @id
+  data  Json
+}
+
+model Consent {
+  session   String   @id
+  purpose   String
+  notice    String
+  at        DateTime @default(now())
+  challenge String?
+  expires   DateTime
+  withdrawn Boolean  @default(false)
+}
+
+model Audit {
+  id       Int    @id @default(autoincrement())
+  body     String
+  previous String
+  digest   String @unique
+}

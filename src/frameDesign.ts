@@ -54,13 +54,29 @@ function ribbon(
   return new THREE.Mesh(geometry, material);
 }
 /** The connection points are sampled from the actual rim, never guessed offsets. */
-export function createFrameModel(product: Product, tryOn = false) {
+export function createFrameModel(
+  product: Product,
+  tryOn = false,
+  blue = false,
+) {
   const group = new THREE.Group();
-  const metal = product.id === 1 || product.id === 4,
-    mirrored = product.shape === "Cat-eye" || product.shape === "Aviator";
+  const rimless = product.shape === "Rimless",
+    brow = product.shape === "Browline";
+  const metal = ["Round", "Aviator", "Hexagon", "Rimless", "Browline"].includes(
+      product.shape,
+    ),
+    mirrored = [
+      "Cat-eye",
+      "Aviator",
+      "Hexagon",
+      "Browline",
+      "Wayfarer",
+      "Butterfly",
+      "Cushion",
+    ].includes(product.shape);
   const body = new THREE.MeshPhysicalMaterial({
     color: product.id === 3 ? "#171b23" : product.hex,
-    metalness: metal ? 0.94 : 0.02,
+    metalness: metal && !brow ? 0.94 : 0.02,
     roughness: metal ? 0.18 : 0.16,
     clearcoat: 1,
     clearcoatRoughness: 0.08,
@@ -84,19 +100,28 @@ export function createFrameModel(product: Product, tryOn = false) {
     roughness: 0.18,
   });
   const lens = new THREE.MeshPhysicalMaterial({
-    color: "#dce7ed",
+    color: blue ? "#719ce7" : rimless ? "#a1bdcc" : "#dce7ed",
     roughness: 0.04,
     transparent: true,
-    opacity: tryOn ? 0.07 : 0.16,
+    opacity: blue ? 0.28 : tryOn ? 0.07 : 0.16,
     depthWrite: false,
     side: THREE.DoubleSide,
     clearcoat: 1,
     envMapIntensity: 0.35,
   });
+  const lensEdge = rimless
+    ? new THREE.MeshBasicMaterial({
+        color: "#637785",
+        transparent: true,
+        opacity: tryOn ? 0.32 : 0.56,
+        depthWrite: false,
+      })
+    : null;
   const joins: Join[] = [];
   const rims = new Map<number, THREE.Mesh>();
+  const rimPoints = contour(product.shape).getSpacedPoints(360);
   function point(side: number, hintX: number, hintY: number) {
-    const points = contour(product.shape).getSpacedPoints(360);
+    const points = rimPoints;
     let best = new THREE.Vector3(),
       distance = Infinity;
     for (const p of points) {
@@ -146,7 +171,11 @@ export function createFrameModel(product: Product, tryOn = false) {
         bevelThickness: metal ? 0.3 : 0.65,
         curveSegments: 48,
       }),
-      [body, edge],
+      lensEdge
+        ? [lensEdge, lensEdge]
+        : brow
+          ? [hardware, hardware]
+          : [body, edge],
     );
     rim.name = `rim-${side}`;
     rim.position.set(side * 35, 0, -2);
@@ -161,6 +190,47 @@ export function createFrameModel(product: Product, tryOn = false) {
     glass.position.set(side * 35, 0, -0.07);
     if (side === 1 && mirrored) glass.scale.x = -1;
     group.add(glass);
+    if (brow) {
+      // A thicker acetate top sits over the steel rim and carries the hinge.
+      const profile = new THREE.Shape();
+      profile.moveTo(-32, 18);
+      profile.bezierCurveTo(-18, 27, 14, 25, 28, 15);
+      profile.lineTo(26, 10);
+      profile.bezierCurveTo(12, 19, -18, 22, -26, 10);
+      profile.lineTo(-31, 9);
+      profile.closePath();
+      const cap = new THREE.Mesh(
+        new THREE.ExtrudeGeometry(profile, {
+          depth: 4.5,
+          bevelThickness: 0.5,
+          bevelSize: 0.45,
+          bevelSegments: 4,
+          curveSegments: 28,
+        }),
+        body,
+      );
+      cap.position.set(side * 35, 0, -3.1);
+      if (side === 1) cap.scale.x = -1;
+      const pin = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), hardware);
+      pin.position.set(-28, 15, 1.95);
+      pin.scale.set(1.9, 0.8, 0.5);
+      cap.add(pin);
+      cap.name = "brow-cap-" + side;
+      group.add(cap);
+    }
+    if (rimless) {
+      for (const x of [10, 65]) {
+        const anchor = point(side, side * x, x === 10 ? 7 : 9);
+        const screw = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.35, 1.35, 3.1, 18),
+          body,
+        );
+        screw.rotation.x = Math.PI / 2;
+        screw.position.copy(anchor);
+        screw.name = "drill-" + side + "-" + x;
+        group.add(screw);
+      }
+    }
   }
   const leftBridge = point(-1, -9, 7),
     rightBridge = point(1, 9, 7);
@@ -174,7 +244,7 @@ export function createFrameModel(product: Product, tryOn = false) {
       rightBridge,
     ],
     metal ? 1.25 : 2.6,
-    body,
+    brow ? hardware : body,
     [-1, 1],
   );
   if (product.shape === "Aviator") {
@@ -216,14 +286,19 @@ export function createFrameModel(product: Product, tryOn = false) {
       new THREE.Vector3(side * 67, 4, -103),
       new THREE.Vector3(side * 63, -8, -120),
     ];
-    const arm = metal
-      ? tube(armPoints, 1.05, body)
-      : ribbon(
-          armPoints,
-          product.id === 3 ? 4.2 : 3.4,
-          product.id === 3 ? 5.5 : 4.4,
-          body,
-        );
+    const arm =
+      metal && !brow
+        ? tube(armPoints, 1.05, body)
+        : ribbon(
+            armPoints,
+            ["Square", "Wayfarer", "Butterfly"].includes(product.shape)
+              ? 4.2
+              : 3.4,
+            ["Square", "Wayfarer", "Butterfly"].includes(product.shape)
+              ? 5.5
+              : 4.4,
+            body,
+          );
     arm.name = `temple-${side}`;
     group.add(arm);
     const tipMaterial = new THREE.MeshPhysicalMaterial({

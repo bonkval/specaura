@@ -6,3 +6,16 @@ playwright-report/
 *.tsbuildinfo
 .certs/
 public/specaura-ipad-ca.cer
+
+.env
+.env.*
+server/backups/
+recommender/__pycache__/
+recommender/.venv/
+recommender/approved.txt
+capture/dist/
+
+/laravel/vendor/
+/laravel/bootstrap/cache/*.php
+/laravel/storage/framework/views/*.php
+/public/build/

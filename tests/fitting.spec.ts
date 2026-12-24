@@ -4,6 +4,8 @@ import { createFrameModel, disposeObject } from "../src/frames3d";
 import { FRAME_LENS_CENTRE_DISTANCE } from "../src/frameDesign";
 import { estimateFaceFit, type Landmark } from "../src/faceFit";
 import { products } from "../src/data";
+import { variantFor, designName, catalogSize } from "../src/variants";
+import { contour } from "../src/frameGeometry";
 function surfaceDistance(mesh: THREE.Mesh, point: THREE.Vector3) {
   const local = mesh.worldToLocal(point.clone()),
     a = mesh.geometry.attributes.position,
@@ -21,7 +23,10 @@ function surfaceDistance(mesh: THREE.Mesh, point: THREE.Vector3) {
   return min;
 }
 test("bridge, brow bar and endpieces physically intersect each referenced rim", () => {
-  for (const product of products.filter((p) => p.id !== 2)) {
+  for (const product of [
+    ...products.filter((p) => p.id !== 2),
+    ...Array.from({ length: 8 }, (_, i) => variantFor(33 + i * 4)),
+  ]) {
     const model = createFrameModel(product);
     model.updateMatrixWorld(true);
     for (const join of model.userData.joins as {
@@ -81,4 +86,30 @@ test("pupil-aligned sizing is smaller than the former outer-eye sizing", () => {
   expect(newWidth / oldWidth).toBeLessThan(0.8);
   const withoutIrises = estimateFaceFit(points.slice(0, 468), 960, 720);
   expect(withoutIrises.scale).toBeCloseTo(pose.scale);
+});
+
+test("color IDs resolve to distinct designs with matching lens profiles", () => {
+  const families = new Map<string, Set<string>>();
+  const shapes = new Set<string>();
+  const outlines = new Set<string>();
+  for (let id = 1; id <= catalogSize; id++) {
+    const p = variantFor(id);
+    expect(p.id).toBe(id);
+    const family = designName(p);
+    if (!families.has(family)) {
+      families.set(family, new Set());
+      shapes.add(p.shape);
+      outlines.add(JSON.stringify(contour(p.shape).getSpacedPoints(40)));
+    }
+    const colors = families.get(family)!;
+    expect(colors.has(p.color)).toBeFalsy();
+    colors.add(p.color);
+  }
+  expect(families.size).toBe(12);
+  expect(outlines.size).toBe(12);
+  expect(shapes.size).toBe(12);
+  for (const colors of families.values())
+    expect(colors.size).toBeGreaterThanOrEqual(4);
+  expect(() => variantFor(0)).toThrow();
+  expect(() => variantFor(catalogSize + 1)).toThrow();
 });

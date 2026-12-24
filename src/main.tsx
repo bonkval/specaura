@@ -1,10 +1,16 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 import "@fontsource-variable/inter";
-import Showcase from "./Showcase";
+
+const App = import.meta.env.PROD || import.meta.env.MODE === "clinic"
+  ? lazy(() => import("./Clinic"))
+  : lazy(() => import("./Showcase"));
+
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <Showcase />
+    <Suspense fallback={<p role="status">Opening Specaura…</p>}>
+      <App />
+    </Suspense>
   </React.StrictMode>,
 );

@@ -2,6 +2,73 @@ import * as THREE from "three";
 export function contour(shape: string, inner = false, metal = false) {
   const path = new THREE.Shape();
   const k = inner ? (metal ? 0.96 : 0.88) : 1;
+  // Profiles are drawn from the wearer's right (screen left). Asymmetric
+  // profiles are reflected for the opposite lens, including the mounting points.
+  const move = (x: number, y: number) => path.moveTo(x * k, y * k);
+  const curve = (
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    x: number,
+    y: number,
+  ) => path.bezierCurveTo(x1 * k, y1 * k, x2 * k, y2 * k, x * k, y * k);
+  if (shape === "Hexagon") {
+    const corners = [
+      [-29, 10],
+      [-5, 25],
+      [23, 18],
+      [29, -7],
+      [6, -25],
+      [-23, -17],
+    ];
+    const turns = corners.map(([x, y]) => new THREE.Vector2(x * k, y * k));
+    for (let i = 0; i < turns.length; i++) {
+      const vertex = turns[i],
+        before = vertex.clone().lerp(turns[(i + 5) % 6], 0.18),
+        after = vertex.clone().lerp(turns[(i + 1) % 6], 0.18);
+      if (!i) path.moveTo(before.x, before.y);
+      else path.lineTo(before.x, before.y);
+      path.quadraticCurveTo(vertex.x, vertex.y, after.x, after.y);
+    }
+    path.closePath();
+    return path;
+  }
+  if (shape === "Browline") {
+    move(-29, 14);
+    curve(-21, 23, 13, 24, 27, 13);
+    curve(30, 4, 24, -21, 2, -22);
+    curve(-21, -23, -29, -6, -29, 14);
+    path.closePath();
+    return path;
+  }
+  if (shape === "Wayfarer") {
+    move(-32, 18);
+    curve(-27, 23, 20, 21, 27, 15);
+    curve(31, 9, 25, -14, 18, -18);
+    curve(11, -23, -12, -23, -19, -17);
+    curve(-24, -12, -31, 7, -32, 18);
+    path.closePath();
+    return path;
+  }
+  if (shape === "Butterfly") {
+    move(-32, 23);
+    curve(-26, 32, 18, 19, 26, 6);
+    curve(31, -3, 25, -22, 10, -25);
+    curve(-5, -28, -22, -23, -27, -10);
+    curve(-30, -2, -33, 14, -32, 20);
+    path.closePath();
+    return path;
+  }
+  if (shape === "Cushion") {
+    move(-29, 9);
+    curve(-29, 24, -13, 27, 6, 25);
+    curve(24, 23, 30, 18, 28, 3);
+    curve(26, -17, 21, -25, 4, -25);
+    curve(-19, -26, -29, -17, -29, 9);
+    path.closePath();
+    return path;
+  }
   if (shape === "Cat-eye") {
     path.moveTo(-31 * k, 21 * k);
     path.bezierCurveTo(-10 * k, 25 * k, 18 * k, 18 * k, 27 * k, 9 * k);
@@ -20,11 +87,16 @@ export function contour(shape: string, inner = false, metal = false) {
     } else if (shape === "Square") {
       x = 29 * Math.sign(Math.cos(t)) * Math.pow(Math.abs(Math.cos(t)), 0.38);
       y = 22 * Math.sign(Math.sin(t)) * Math.pow(Math.abs(Math.sin(t)), 0.48);
-    } else if (shape === "Cat-eye") {
+    } else if (shape === "Oval") {
       x = 29 * Math.cos(t);
+      y = 17 * Math.sin(t);
+    } else if (shape === "Rectangle" || shape === "Rimless") {
+      const power = shape === "Rectangle" ? 0.33 : 0.58;
+      x = 30 * Math.sign(Math.cos(t)) * Math.pow(Math.abs(Math.cos(t)), power);
       y =
-        22 * Math.sin(t) +
-        Math.max(0, -Math.cos(t)) * Math.max(0, Math.sin(t)) * 12;
+        (shape === "Rectangle" ? 14 : 17) *
+        Math.sign(Math.sin(t)) *
+        Math.pow(Math.abs(Math.sin(t)), power + 0.04);
     } else {
       const lower = Math.sin(t) < 0 ? 1.2 : 1;
       x = 28 * Math.cos(t) * (1 - 0.13 * Math.max(0, -Math.sin(t)));

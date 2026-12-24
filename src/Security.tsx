@@ -20,7 +20,19 @@ export const securitySteps = [
   "Pickup complete",
 ];
 export const canRelease = (step: number) => step >= 7;
-export default function Security() {
+import { LiveSecurity } from "./ShowSecurity";
+export default function Security(
+  props: Partial<React.ComponentProps<typeof LiveSecurity>>,
+) {
+  if (props.sale && props.records)
+    return (
+      <LiveSecurity sale={props.sale} records={props.records}>
+        {props.children}
+      </LiveSecurity>
+    );
+  return <SecurityDemo />;
+}
+function SecurityDemo() {
   const [step, setStep] = useState(0),
     [playing, setPlaying] = useState(false),
     [message, setMessage] = useState("");

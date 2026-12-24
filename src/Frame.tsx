@@ -2,15 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { createFrameModel, createStudio, disposeObject } from "./frames3d";
 import { framePreview } from "./framePreview";
+import FrameDrawing from "./FrameDrawing";
 import { fitFrameView } from "./frameFraming";
 import type { Product } from "./data";
 export default function Frame({
   product,
   flat = false,
+  blue = false,
   interactive = false,
 }: {
   product: Product;
   flat?: boolean;
+  blue?: boolean;
   interactive?: boolean;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null),
@@ -19,15 +22,40 @@ export default function Frame({
     pivotRef = useRef<THREE.Group | null>(null),
     renderRef = useRef(() => {});
   const [failed, setFailed] = useState(false),
-    [image, setImage] = useState("");
+    [image, setImage] = useState(""),
+    [previous, setPrevious] = useState("");
   useEffect(() => {
-    if (interactive) return;
-    try {
-      setImage(framePreview(product, flat));
-    } catch {
-      setFailed(true);
+    if (interactive || failed) return;
+    const node = host.current!;
+    function paint() {
+      try {
+        if (
+          image &&
+          node.closest(".opt-work") &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          setPrevious(image);
+        setImage(framePreview(product, flat, blue));
+      } catch {
+        setFailed(true);
+      }
     }
-  }, [product.id, flat, interactive]);
+    if (image) {
+      paint();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          paint();
+        }
+      },
+      { rootMargin: "100px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [product.id, flat, interactive, blue, failed]);
   useEffect(() => {
     if (!interactive || !canvas.current || !host.current) return;
     let studio: ReturnType<typeof createStudio>;
@@ -97,6 +125,8 @@ export default function Frame({
       }
     };
     const el = canvas.current;
+    const lost = () => setFailed(true);
+    el.addEventListener("webglcontextlost", lost);
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
@@ -104,6 +134,7 @@ export default function Frame({
     el.addEventListener("keydown", key);
     return () => {
       observer.disconnect();
+      el.removeEventListener("webglcontextlost", lost);
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
@@ -113,11 +144,11 @@ export default function Frame({
       pivotRef.current = null;
       studio.dispose();
     };
-  }, [interactive]);
+  }, [interactive, failed]);
   useEffect(() => {
     const pivot = pivotRef.current;
     if (!interactive || !pivot) return;
-    const model = createFrameModel(product);
+    const model = createFrameModel(product, false, blue);
     model.position.z = 38;
     pivot.add(model);
     renderRef.current();
@@ -125,16 +156,16 @@ export default function Frame({
       pivot.remove(model);
       disposeObject(model);
     };
-  }, [product.id, interactive]);
+  }, [product.id, interactive, blue, failed]);
   return (
     <div
       ref={host}
       className={"frame frame-3d " + (flat ? "flat" : "")}
       role="img"
-      aria-label={`${product.color} ${product.shape} 3D glasses`}
+      aria-label={`${product.color} ${product.shape} ${failed ? "front view" : "3D glasses"}`}
     >
       {failed ? (
-        <span>3D preview unavailable</span>
+        <FrameDrawing item={product} blue={blue} />
       ) : interactive ? (
         <canvas
           ref={canvas}
@@ -143,7 +174,17 @@ export default function Frame({
           style={{ cursor: "grab" }}
         />
       ) : image ? (
-        <img src={image} alt="" />
+        <>
+          {previous && (
+            <span
+              key={"old" + previous}
+              className="frame-before"
+              style={{ backgroundImage: "url(" + previous + ")" }}
+              onAnimationEnd={() => setPrevious("")}
+            />
+          )}
+          <img key={image} src={image} alt="" />
+        </>
       ) : null}
     </div>
   );

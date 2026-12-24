@@ -7,13 +7,10 @@ import {
   ChevronRight,
   Glasses,
   RotateCcw,
-  Camera as CameraIcon,
-  Plus,
-  ShieldCheck,
-  X,
+ Plus,
+ X,
   SlidersHorizontal,
   Bookmark,
-  ReceiptText,
 } from "lucide-react";
 import { products, money, readStore, type Order } from "./data";
 import Frame from "./Frame";
@@ -38,16 +35,47 @@ import "./study-accent.css";
 import "./ar-illustration.css";
 import ARFittingScene from "./ARFittingScene";
 const Camera = lazy(() => import("./Camera"));
-export default function Showcase() {
+import type { Account } from "./Clinic";
+import { ClinicStaff } from "./Staff";
+import { command, sessionChannel } from "./api";
+import Capture from "./Capture";
+export default function Showcase({ account }: { account?: Account }) {
+  const [tone, setTone] = useState("");
+  const [face, setFace] = useState("");
+  const [contrast, setContrast] = useState("");
+  const [pending, setPending] = useState(false);
+  useEffect(() => {
+    if (account?.role !== "customer") return;
+    let active = true;
+    command("passport")
+      .then(({ saved }) => {
+        if (!active || !saved) return;
+        setTone(saved.tone || "");
+        setFace(saved.shape || "");
+        setContrast(saved.contrast || "");
+        setState((s) => ({
+          ...s,
+          selected: saved.ids.filter((id: number) =>
+            products.some((p) => p.id === id),
+          ),
+        }));
+      })
+      .catch(() => setNotice("Passport unavailable."));
+    return () => {
+      active = false;
+    };
+  }, [account]);
   const [phase, setPhase] = useState(() =>
       Math.max(
         0,
         phases.findIndex((p) => p.toLowerCase() === location.hash.slice(1)),
       ),
     ),
-    [state, setState] = useState(loadShowcase),
-    [termsAccepted, setTermsAccepted] = useState(() =>
-      readStore("termsAccepted", false),
+    [state, setState] = useState(() =>
+      account ? { ...initialState, selected: [] } : loadShowcase(),
+    ),
+    [termsAccepted, setTermsAccepted] = useState(
+      () => !!account || readStore("termsAccepted", false),
     ),
     [camera, setCamera] = useState(false),
     [filters, setFilters] = useState(false),
@@ -70,8 +98,14 @@ export default function Showcase() {
   const payLock = useRef(false);
   const product = products.find((p) => p.id === state.focus) || products[0];
   const selected = chosenProducts(state.selected);
-  const quoteProducts = selected.length ? selected : products.slice(0, 3);
+  const quoteProducts = selected.length
+    ? selected
+    : account
+      ? [product]
+      : products.slice(0, 3);
   const quoteProduct = quoteProducts[state.quote % quoteProducts.length];
+  const clinicFrame =
+    quoteProducts.find((p) => p.id === product.id) || quoteProducts[0];
   const lens = lensOptions[state.quote];
   const quoteTotal = quoteProduct.price + (state.rx ? lens.cost : 0);
   const order = state.order || exampleOrder(phase);
@@ -86,6 +120,7 @@ export default function Showcase() {
     order.verified;
   useEffect(() => {
     try {
+      if (account) return;
       localStorage.setItem("specaura.v1.showcase", JSON.stringify(state));
     } catch {
       setNotice(
@@ -170,7 +205,23 @@ export default function Showcase() {
       p.price <= budget &&
       (shape === "All" || p.shape === shape),
   );
-  const focusIndex = products.findIndex((p) => p.id === product.id);
+  const stripStart = account
+    ? Math.max(
+        0,
+        Math.floor(available.findIndex((p) => p.id === product.id) / 4) * 4,
+      )
+    : 0;
+  const strip = account
+    ? available.slice(stripStart, stripStart + 4)
+    : available;
+ function preferences() {
+    return {
+      ids: state.selected,
+      tone: tone || undefined,
+      shape: face || undefined,
+      contrast: contrast || undefined,
+    };
+  }
   function cycle(delta: number) {
     const list = available.length ? available : products.filter((p) => p.stock);
     const index = list.findIndex((p) => p.id === product.id);
@@ -245,6 +296,17 @@ export default function Showcase() {
           <button
             className="reset-show"
             onClick={() => {
+              if (account) {
+                setCamera(false);
+                sessionStorage.removeItem("order");
+                void command("logout")
+                  .then(() => {
+                    sessionChannel.postMessage("changed");
+                    location.replace("/");
+                  })
+                  .catch(() => setNotice("Sign out failed. Retry."));
+                return;
+              }
               if (confirm("Reset the showcase and its demo records?")) {
                 setState(initialState);
                 setCode("");
@@ -254,7 +316,7 @@ export default function Showcase() {
               }
             }}
           >
-            <RotateCcw size={14} /> Reset
+            <RotateCcw size={14} /> {account ? "Sign out" : "Reset"}
           </button>
         </header>
         <nav className="phase-nav" aria-label="Workflow phases">
@@ -277,7 +339,13 @@ export default function Showcase() {
                 : `Phase ${String(phase + 1).padStart(2, "0")}`}
             </span>
             <h1>{titles[phase]}</h1>
-            <p>{subtitles[phase]}</p>
+            <p>
+              {account && phase === 3
+                ? "Accept a reviewed quote and track payments."
+                : account && phase === 4
+                  ? "Review the prescription before accepting the quote."
+                  : subtitles[phase]}
+            </p>
           </div>
           <section
             key={phase}
@@ -402,7 +470,7 @@ export default function Showcase() {
                   </div>
                 </div>
                 <div className="thumbnail-strip">
-                  {available.map((p) => (
+                  {strip.map((p) => (
                     <button
                       key={p.id}
                       className={p.id === product.id ? "focused" : ""}
@@ -436,6 +504,52 @@ export default function Showcase() {
                 <div className="tryon-caption">
                   <h2>Your own fitting room.</h2>
                   <p>Try your selected frame.</p>
+                  {account && (
+                    <div>
+                      {[
+                        [tone, setTone, ["warm", "cool", "neutral"], "Tone"],
+                        [
+                          face,
+                          setFace,
+                          ["round", "oval", "square", "heart"],
+                          "Face shape",
+                        ],
+                        [contrast, setContrast, ["low", "high"], "Contrast"],
+                      ].map(([value, set, options, name]) => (
+                        <select
+                          aria-label={String(name)}
+                          key={String(name)}
+                          value={String(value)}
+                          onChange={(e) =>
+                            (set as (v: string) => void)(e.target.value)
+                          }
+                        >
+                          <option value="">{String(name)}</option>
+                          {(options as string[]).map((o) => (
+                            <option key={o}>{o}</option>
+                          ))}
+                        </select>
+                      ))}
+                      <button
+                        onClick={async () => {
+                          try {
+                            const { ranked } = await command("rank", {
+                              ...preferences(),
+                              budget,
+                              progressive: state.rx && state.quote === 2,
+                            });
+                            if (ranked.length)
+                              setState((s) => ({ ...s, focus: ranked[0].id }));
+                            setNotice(ranked[0]?.reason || "No matches.");
+                          } catch {
+                            setNotice("Continue manually.");
+                          }
+                        }}
+                      >
+                        Suggest
+                      </button>
+                    </div>
+                  )}
                   <button className="primary" onClick={() => setCamera(true)}>
                     Try on
                   </button>
@@ -449,18 +563,31 @@ export default function Showcase() {
               <div className="compare-module">
                 <div className="stage-toolbar">
                   <span className="quiet-label">
-                    {selected.length} of 4 frames selected
+                    {selected.length} of 4 frames selected{" "}
+                    {account && state.rx && "· Preliminary estimate"}
                   </span>
                   <div className="pill-switch">
                     <button
                       className={!state.rx ? "active" : ""}
-                      onClick={() => setState((s) => ({ ...s, rx: false }))}
+                      onClick={() =>
+                        setState((s) => ({
+                          ...s,
+                          rx: false,
+                          quote: account ? 0 : s.quote,
+                        }))
+                      }
                     >
                       Frame only
                     </button>
                     <button
                       className={state.rx ? "active" : ""}
-                      onClick={() => setState((s) => ({ ...s, rx: true }))}
+                      onClick={() =>
+                        setState((s) => ({
+                          ...s,
+                          rx: true,
+                          quote: account ? 0 : s.quote,
+                        }))
+                      }
                     >
                       Prescription lenses
                     </button>
@@ -476,7 +603,18 @@ export default function Showcase() {
                       >
                         <X size={13} />
                       </button>
-                      <Frame product={p} />
+                      {account ? (
+                        <button
+                          aria-label={"Quote " + p.name}
+                          onClick={() =>
+                            setState((s) => ({ ...s, focus: p.id, quote: 0 }))
+                          }
+                        >
+                          <Frame product={p} flat />
+                        </button>
+                      ) : (
+                        <Frame product={p} />
+                      )}
                       <h3>{p.name}</h3>
                       <p>
                         {p.color} · {p.shape}
@@ -487,7 +625,16 @@ export default function Showcase() {
                 </div>
                 <div className="quote-options">
                   {[0, 1, 2].map((i) => {
-                    const p = quoteProducts[i % quoteProducts.length];
+                    const p =
+                      account && state.rx
+                        ? clinicFrame
+                        : quoteProducts[i % quoteProducts.length];
+                    if (
+                      account &&
+                      ((state.rx && i === 2 && !p.progressive) ||
+                        (!state.rx && i >= quoteProducts.length))
+                    )
+                      return null;
                     return (
                       <button
                         key={i}
@@ -496,7 +643,13 @@ export default function Showcase() {
                       >
                         <span className="radio-dot" />
                         <div>
-                          <b>{state.rx ? lensOptions[i].name : p.name}</b>
+                          <b>
+                            {state.rx
+                              ? account && i === 2
+                                ? "Progressive"
+                                : lensOptions[i].name
+                              : p.name}
+                          </b>
                           <span>
                             {p.name}{" "}
                             {state.rx
@@ -517,6 +670,12 @@ export default function Showcase() {
                   <button
                     className="text-button"
                     onClick={() => {
+                      if (account) {
+                        void command("save", preferences())
+                          .then(() => setNotice("Passport saved."))
+                          .catch(() => setNotice("Unable to save."));
+                        return;
+                      }
                       localStorage.setItem(
                         "specaura.v1.passport",
                         JSON.stringify({
@@ -530,13 +689,78 @@ export default function Showcase() {
                   >
                     <Bookmark size={15} /> Save passport
                   </button>
-                  <button className="primary" onClick={() => go(3)}>
+                  {account && (
+                    <>
+                      <button
+                        onClick={() =>
+                          command("delete")
+                            .then(() => setNotice("Passport deleted."))
+                            .catch(() => setNotice("Delete failed."))
+                        }
+                      >
+                        Delete passport
+                      </button>
+                      <button
+                        onClick={async () => {
+                          if (
+                            !confirm("Share a voluntary rating for research?")
+                          )
+                            return;
+                          const rating = Number(
+                            prompt("Rate " + product.name + " from 1 to 5"),
+                          );
+                          if (!rating) return;
+                          try {
+                            await command("rate", {
+                              frame: product.id,
+                              research: true,
+                              rating,
+                            });
+                            setNotice("Rating recorded.");
+                          } catch {
+                            setNotice("Rating unavailable.");
+                          }
+                        }}
+                      >
+                        Rate for research
+                      </button>
+                    </>
+                  )}
+                  <button
+                    className="primary"
+                    disabled={pending}
+                    onClick={async () => {
+                      if (account) {
+                        setPending(true);
+                        try {
+                          const { sale } = await command("quote", {
+                            patient: account.patients[0]?.id,
+                            frame: state.rx ? clinicFrame.id : quoteProduct.id,
+                            rx: state.rx,
+                            lens: state.rx ? state.quote : 0,
+                          });
+                          sessionStorage.setItem("order", sale.id);
+                        } catch {
+                          setNotice(
+                            "Select an available frame and compatible lens.",
+                          );
+                          return;
+                        } finally {
+                          setPending(false);
+                        }
+                      }
+                      go(3);
+                    }}
+                  >
                     Continue <ArrowRight size={16} />
                   </button>
                 </div>
               </div>
             )}
-            {phase === 3 && (
+            {account && phase >= 3 && (
+              <ClinicStaff account={account} phase={phase} notify={setNotice} />
+            )}
+            {!account && phase === 3 && (
               <div className="split-module">
                 <div className="order-visual">
                   <Frame product={state.order ? orderProduct : quoteProduct} />
@@ -612,7 +836,7 @@ export default function Showcase() {
                 </div>
               </div>
             )}
-            {phase === 4 && (
+            {!account && phase === 4 && (
               <div className="clinical-module">
                 <div className="clinical-top">
                   <div>
@@ -688,7 +912,7 @@ export default function Showcase() {
                 )}
               </div>
             )}
-            {phase === 5 && (
+            {!account && phase === 5 && (
               <div className="preparation-module">
                 <div className="preparation-visual">
                   <Frame product={orderProduct} />
@@ -788,7 +1012,7 @@ export default function Showcase() {
                 </div>
               </div>
             )}
-            {phase === 6 && (
+            {!account && phase === 6 && (
               <div className="pickup-module">
                 <div className="pickup-top">
                   <span
@@ -889,7 +1113,7 @@ export default function Showcase() {
                 </div>
               </div>
             )}
-            {phase === 7 && (
+            {!account && phase === 7 && (
               <div className="aftercare-module">
                 <div className="care-visual">
                   <div className="care-ring">
@@ -974,7 +1198,7 @@ export default function Showcase() {
                 </div>
               </div>
             )}
-            {phase === 8 && <ShowSecurity />}
+            {!account && phase === 8 && <ShowSecurity />}
           </section>
           <div className="phase-footer">
             <button
@@ -1029,7 +1253,16 @@ export default function Showcase() {
           </button>
         </div>
       )}
-      {camera && (
+      {account && camera && (
+        <Capture
+          frame={product.id}
+          close={(label) => {
+            setCamera(false);
+            if (label) setTone(label);
+          }}
+        />
+      )}
+      {!account && camera && (
         <Suspense
           fallback={
             <div className="modal-backdrop">

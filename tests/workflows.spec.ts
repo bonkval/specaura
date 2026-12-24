@@ -372,7 +372,7 @@ test("macOS window controls minimize, reopen and expand", async ({ page }) => {
 test("terms agreement is required once before entry", async ({ page }) => {
   await page.goto("/");
   const dialog = page.getByRole("dialog", { name: "Terms & Conditions" });
-  await expect(dialog).toBeVisible();
+  await expect(dialog).toBeVisible({ timeout: 20000 });
   await expect(
     dialog.getByRole("button", { name: "Continue", exact: true }),
   ).toBeDisabled();
@@ -382,6 +382,9 @@ test("terms agreement is required once before entry", async ({ page }) => {
   await dialog.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await page.reload();
+  await expect(
+    page.getByRole("navigation", { name: "Workflow phases" }),
+  ).toBeVisible({ timeout: 20000 });
   await expect(dialog).toHaveCount(0);
   await page
     .getByRole("navigation", { name: "Workflow phases" })

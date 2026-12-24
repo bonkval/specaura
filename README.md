@@ -1,17 +1,25 @@
 # Specaura for G. Optical
 
-Specaura is an interactive eyewear prototype that follows a customer from choosing frames through order pickup and after-care. The showcase presents each step as a separate phase, so you can follow an order from start to finish or open a phase directly.
+Specaura is a browser-based optical retail and clinic system for choosing eyewear, reviewing prescriptions, recording payments and managing pickup. The capstone explores how a change to one record affects the approvals required to release an order.
 
-## What you can do
+## Customer experience
 
-- **Browse and compare frames.** Filter by shape and budget, rotate four 3D frame models, and compare up to four selections. Review frame-only or prescription quotes and save your choices in a Style Passport.
-- **Try on frames.** Explore the 3D previews or enable the optional camera to see a selected frame follow your face. Camera images and face landmarks are processed in the browser without being saved or uploaded. The preview helps you judge style.
-- **Place and prepare an order.** Reserve a frame with a simulated deposit, review a sample prescription or choose a frame-only order, and complete a preparation and quality checklist.
-- **Collect an order and record after-care.** Settle the demo balance, verify the collection code, and release the order. Record adjustments, repairs, or approved returns against the order.
-- **Explore release checks.** Follow a scripted prescription correction and see which reviews must be repeated before the order can be released.
+Create an account, browse 12 frame designs, and rotate 3D previews. Pick a color under each design to see compatible lenses and low-stock alerts. The 64 catalog combinations include browline, hexagonal, oval, wayfarer, rimless, rectangular, cushion, butterfly, round, cat-eye, square and aviator frames. Search by name, color or material, filter by shape and budget, or use the optional virtual fitting room. Preview the frames on Mia or Nico from three angles, or start a live try-on. Camera processing runs on the device. You decide whether to share a coarse color suggestion or save a Style Passport.
 
-## How it works
+Compare up to four frames, choose compatible lenses and review an itemized estimate. Prescription orders need a clinical review before you accept the quote. **My orders** tracks payments, preparation, pickup credentials and after-care records.
 
-An order created during the showcase carries through the later phases. If you open a staff phase directly, it loads a fictional sample order. Demo progress and the Style Passport are saved in the current browser. Use **Reset** to start the showcase again.
+## Clinic workflow
 
-Payments, prescriptions, approvals, and collection codes are simulated. The prototype runs in the browser with React and TypeScript. Three.js renders the frames, and MediaPipe provides face tracking for camera try-on.
+Each staff member signs in with a password and an authenticator code. Staff work with assigned patients and have separate permissions for clinical review, cash entries, inventory, quality checks, release and after-care. Administrators manage assignments and review rules. The reporting role can export aggregate totals.
+
+A verified half payment reserves stock. Pickup requires full settlement, current approvals and a single-use customer code. When a prescription changes, the order keeps its earlier versions and payment history. Changing the lens material requires renewed acceptance. The cashier checks any existing payments before work continues. The Security view shows which steps need repeating.
+
+## Project status
+
+The local clinic uses synthetic accounts and data. Cash entries simulate staff transactions. The PayMongo integration is for signed sandbox events. The catalog uses procedural 3D models and the recommender can use deterministic ranking while an approved LightGBM model is unavailable. A separate showcase remains available for demonstrations.
+
+Laravel routes requests and loads the Vite-built app through Blade. React, Three.js and MediaPipe power the storefront and isolated fitting room. NestJS, Prisma and PostgreSQL manage transactions. Open Policy Agent evaluates release decisions, and FastAPI serves the optional ranking model.
+
+See the [account guide](ACCOUNTS.md) for staff roles, authenticator enrollment and a walkthrough. The [clinic guide](server/README.md) covers startup, tests, configuration and recovery.
+
+The [studio update](docs/studio-update.md) covers the Laravel entry, fitting models, mobile interactions and verification.

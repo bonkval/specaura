@@ -40,6 +40,27 @@ export default function TryOn3D({
     occluder.position.set(0, -5, -65);
     model.add(occluder);
     occluder.renderOrder = -1;
+    // Subtle falloff under each nose pad. Inherit the same tracked pose and
+    // pupil scaling as the frame, just in front of the depth mask.
+    const pad = new THREE.PlaneGeometry(13, 20);
+    const contact = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `varying vec2 vUv;
+      void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+      fragmentShader: `varying vec2 vUv;
+      void main(){
+        float edge=length(vUv-.5);
+        gl_FragColor=vec4(.12,.09,.06,.16*(1.-smoothstep(.02,.49,edge)));
+      }`,
+    });
+    for (const side of [-1, 1]) {
+      const shade = new THREE.Mesh(pad, contact);
+      shade.position.set(10 * side, -6, -5);
+      shade.rotation.z = 0.24 * side;
+      shade.renderOrder = -1;
+      model.add(shade);
+    }
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 2000);
     camera.position.z = 600;
     let width = 1,

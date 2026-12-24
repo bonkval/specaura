@@ -1,0 +1,219 @@
+.finishes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.opt .finishes button,
+.opt .finishes button[aria-pressed="true"] {
+  border: 0;
+  min-width: 30px;
+  width: 30px;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.finishes button span {
+  display: block;
+  position: relative;
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  box-shadow: 0 0 0 1px #14272521 inset;
+  background-image: linear-gradient(
+    140deg,
+    #ffffff30,
+    transparent 50%,
+    #00000017
+  );
+}
+.finishes span[data-tortoise="true"] {
+  background-image:
+    radial-gradient(ellipse at 23% 30%, #d4944c 2%, transparent 34%),
+    radial-gradient(ellipse at 72% 5%, #241306 10%, transparent 47%),
+    radial-gradient(ellipse at 80% 75%, #ce8949 4%, transparent 43%),
+    radial-gradient(ellipse at 32% 80%, #26120a 8%, transparent 35%);
+}
+.finishes [aria-pressed="true"] span {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.finishes button:disabled span:after {
+  content: "";
+  position: absolute;
+  width: 125%;
+  height: 2px;
+  background: white;
+  box-shadow: 0 1px #2228;
+  left: -12%;
+  top: 45%;
+  transform: rotate(-45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .finishes span {
+    transition: scale 0.16s;
+  }
+  .finishes button:hover:not(:disabled) span {
+    scale: 1.13;
+  }
+  .opt .plinth img {
+    animation: finish-in 0.24s ease-out;
+  }
+}
+@keyframes finish-in {
+  from {
+    opacity: 0.35;
+    transform: translateX(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.shelf article {
+  display: flex;
+  flex-direction: column;
+}
+.shelf .finishes {
+  padding: 5px 13px 2px;
+  margin-top: auto;
+}
+.shelf article footer {
+  padding-top: 2px;
+}
+.shelf article .pick small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 5px;
+}
+.pick small strong {
+  font-weight: 610;
+  color: var(--ink);
+}
+.opt .opt-filters .opt-row {
+  gap: 14px;
+}
+.opt .opt-filters select {
+  max-width: 155px;
+}
+.opt .opt-filters {
+  gap: 12px;
+}
+.catalog-meta {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.opt .opt-pager button {
+  font-size: 14px;
+}
+.opt .opt-pager button[aria-current] {
+  background: var(--ink);
+  color: white;
+}
+.opt .opt-pager .opt-row {
+  gap: 6px;
+}
+.opt .opt-pager {
+  margin-top: 18px;
+}
+@media (max-width: 1140px) {
+  .catalog-meta {
+    display: none;
+  }
+  .opt .opt-filters .opt-row {
+    flex-wrap: wrap;
+  }
+  .opt .opt-filters label {
+    font-size: 13px;
+  }
+  .opt .opt-pager {
+    justify-content: center;
+  }
+  .opt .opt-pager p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 600px) {
+  .opt .opt-filters .opt-row {
+    width: 100%;
+    gap: 12px;
+  }
+  .opt .opt-filters label {
+    display: grid;
+    gap: 4px;
+    flex: 1;
+  }
+  .opt .opt-filters select {
+    padding: 10px;
+    width: 100%;
+    max-width: none;
+  }
+  .opt .finishes button,
+  .opt .finishes button[aria-pressed="true"] {
+    width: 34px;
+    height: 39px;
+  }
+  .shelf .finishes {
+    gap: 0;
+  }
+  .opt .opt-pager {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt .opt-pager button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.opt .compare-count {
+  padding: 7px 12px;
+  font-size: 13px;
+  color: var(--teal);
+  background: var(--mist);
+  border-color: #c1dbd6;
+}
+.opt .finishes button {
+  position: relative;
+}
+@media (hover: hover) {
+  .opt .finishes button:is(:hover, :focus-visible)::after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: calc(100% + 4px);
+    z-index: 3;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.25;
+    border-radius: 7px;
+    padding: 6px 9px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .opt .finishes button:first-child:is(:hover, :focus-visible)::after {
+    left: -6px;
+    transform: none;
+  }
+  .opt .finishes button:last-child:is(:hover, :focus-visible)::after {
+    right: -6px;
+    left: auto;
+    transform: none;
+  }
+}
+.opt .fitting-actions button {
+  flex: 1 1 auto;
+  padding-inline: 12px;
+}
+@media (max-width: 400px) {
+  .opt .compare-count {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+}

@@ -1,0 +1,300 @@
+@import "@fontsource-variable/inter";
+body.showcase {
+  font-family: "Inter Variable", sans-serif;
+  background: #f8faf9;
+}
+.showcase .modal-backdrop {
+  padding: 0;
+  background: #f8faf9;
+  align-items: safe center;
+}
+.showcase .photobooth-window {
+  background: white;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.guide-bar,
+.angle-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.guide-bar {
+  padding: 14px 20px;
+  color: #172725;
+  justify-content: space-between;
+  font-size: 15px;
+}
+.guide-bar span {
+  font-size: 12px;
+  color: #49645c;
+}
+.showcase .photobooth-window .camera-preview {
+  height: clamp(300px, 54vh, 580px);
+  max-height: none;
+  background: #152321;
+}
+.showcase .photobooth-window .camera-intro {
+  background: radial-gradient(ellipse, #28413e, #142321);
+}
+.camera-intro p {
+  font-size: 14px;
+  text-align: center;
+  max-width: 34ch;
+  line-height: 1.5;
+  padding: 0 15px;
+  color: #deeae7;
+}
+.angle-progress {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0d191be6;
+  border-radius: 30px;
+  font-size: 13px;
+  padding: 8px 16px;
+  white-space: nowrap;
+  color: white;
+}
+.angle-progress [data-complete="true"] {
+  color: #a1efd7;
+}
+.showcase .photobooth-window .camera-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 13px;
+  bottom: 12px;
+  white-space: normal;
+  text-align: center;
+  width: max-content;
+  max-width: 94%;
+  padding: 10px 14px;
+  line-height: 1.4;
+  background: #0b1615de;
+  border-radius: 14px;
+}
+.camera-status button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: white;
+  color: #1e3935;
+  border: 0;
+  font: inherit;
+}
+.showcase .photobooth-window .photobooth-filmstrip {
+  background: #f4f6f5;
+  overflow-x: auto;
+  justify-content: safe center;
+}
+.showcase .photobooth-filmstrip button {
+  background: white;
+  min-width: 110px;
+  border-radius: 10px;
+}
+.showcase .photobooth-filmstrip button.selected {
+  border-color: #08766a;
+  outline: none;
+}
+.showcase .photobooth-filmstrip span {
+  font-size: 11px;
+  white-space: normal;
+}
+.showcase .photobooth-window .photobooth-controls {
+  background: white;
+  padding: 12px;
+  min-height: 90px;
+}
+.showcase
+  .photobooth-controls
+  :is(.camera-fit, .shutter-caption, .photobooth-done) {
+  font-size: 13px;
+  color: #16342f;
+  text-shadow: none;
+}
+.showcase .photobooth-controls .photobooth-done {
+  background: #e9f3f0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 0;
+}
+@media (max-width: 500px) {
+  .guide-bar {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .guide-bar span {
+    font-size: 10px;
+  }
+  .showcase .photobooth-controls .camera-fit > span {
+    display: none;
+  }
+  .showcase .photobooth-controls .photobooth-done {
+    padding: 8px;
+  }
+  .showcase .photobooth-window .photobooth-controls {
+    padding: 8px;
+  }
+  .showcase .photobooth-window .camera-preview {
+    height: 50vh;
+  }
+}
+
+.showcase .photobooth-filmstrip .frame-3d {
+  position: relative;
+  width: 100%;
+  height: 42px;
+  overflow: hidden;
+  margin: 0;
+}
+.showcase .photobooth-filmstrip .frame-3d img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.showcase .photobooth-filmstrip button {
+  flex-shrink: 0;
+  min-height: 74px;
+  padding: 5px 8px;
+}
+.showcase .camera-fit > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.showcase .camera-fit button {
+  padding: 4px;
+  width: 32px;
+  min-height: 34px;
+  color: #1e3935;
+  font-size: 17px;
+}
+.showcase .camera-fit .fit-value {
+  width: 46px;
+  font-size: 12px;
+}
+.showcase .camera-fit > span {
+  display: block;
+  text-align: center;
+  margin-bottom: 5px;
+}
+@media (max-width: 500px) {
+  .showcase .photobooth-window .photobooth-controls {
+    grid-template-columns: auto 1fr auto;
+    gap: 5px;
+  }
+  .showcase .photobooth-controls .camera-fit > span {
+    display: none;
+  }
+  .showcase .camera-fit button {
+    width: 28px;
+  }
+  .showcase .camera-fit .fit-value {
+    width: 40px;
+  }
+  .showcase .photobooth-controls .shutter-caption {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
+.camera-designs,
+.camera-designs div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.camera-designs {
+  padding: 4px 18px 0;
+  background: #f4f6f5;
+  color: #23443e;
+}
+.camera-designs :is(span, small) {
+  font-size: 12px;
+}
+.camera-designs span {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.camera-designs button {
+  background: white;
+  border: 1px solid #dae5df;
+  border-radius: 50%;
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #16342f;
+}
+.showcase .photobooth-window .photobooth-filmstrip {
+  padding: 7px 12px 11px;
+}
+.showcase .photobooth-controls .shutter-control {
+  cursor: pointer;
+}
+@media (max-width: 480px) {
+  .camera-designs {
+    padding: 6px 10px 2px;
+  }
+  .camera-designs small {
+    max-width: 19ch;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .camera-designs div {
+    gap: 6px;
+  }
+  .showcase .photobooth-window .camera-preview {
+    height: 46vh;
+    min-height: 220px;
+  }
+}
+
+.live-tint {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff8;
+}
+.camera-preview[aria-busy="true"]:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+      110deg,
+      transparent 36%,
+      #c3eadc35 48%,
+      transparent 62%
+    )
+    0 0/260% 100%;
+  animation: camera-start 1.6s infinite;
+}
+@keyframes camera-start {
+  to {
+    background-position: 130% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:after,
+  *:before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

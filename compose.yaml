@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: specaura
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["clinic:/var/lib/postgresql/data"]
+  opa:
+    image: openpolicyagent/opa:1.4.2
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "--authorization=basic", "/policy"]
+    volumes: ["./server/policy:/policy:ro"]
+    ports: ["127.0.0.1:8181:8181"]
+volumes:
+  clinic: {}

@@ -1,5 +1,4 @@
-﻿import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { createRoot } from "react-dom/client";
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   Glasses,
   Heart,
@@ -13,8 +12,7 @@ import {
   ArrowRight,
   RotateCcw,
   Search,
-  ChevronDown,
-  Bookmark,
+ Bookmark,
 } from "lucide-react";
 import {
   products,
@@ -30,7 +28,11 @@ import Security from "./Security";
 import "./styles.css";
 import { useDialog } from "./useDialog";
 const Camera = lazy(() => import("./Camera"));
+import Clinic from "./Clinic";
 export default function LegacyStorefront() {
+  return import.meta.env.MODE === "clinic" ? <Clinic /> : <DemoStorefront />;
+}
+function DemoStorefront() {
   const [view, setView] = useState("store"),
     [tab, setTab] = useState("collection"),
     [favorites, setFavorites] = useState<number[]>(() =>

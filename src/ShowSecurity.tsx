@@ -1,3 +1,5 @@
+import { money } from "./data";
+import { Clock3 } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   Check,
@@ -8,6 +10,120 @@ import {
   LockKeyhole,
   ShieldCheck,
 } from "lucide-react";
+import { orderStatus } from "./orderStatus";
+import type { Sale, History } from "./ClinicStaff";
+export function LiveSecurity({
+  sale,
+  records,
+  children,
+}: {
+  sale: Sale;
+  records: History[];
+  children: React.ReactNode;
+}) {
+  const [history, setHistory] = useState(false);
+
+  const last = (kind: string) => records.filter((r) => r.kind === kind).at(-1);
+  const stage = (kind: string, valid: boolean) => {
+    const record = last(kind);
+    const state = valid ? "Current" : record ? "Review again" : "Pending";
+    return state + (record?.data.rx ? " · Rx v" + record.data.rx : "");
+  };
+  const checks: [string, boolean, string][] = [
+    [
+      "Prescription",
+      sale.clinical,
+      sale.rx
+        ? "v" + sale.rx + (sale.clinical ? " · Approved" : " · Review needed")
+        : "Frame only",
+    ],
+    [
+      "Quotation",
+      sale.accepted,
+      sale.accepted
+        ? "Accepted"
+        : sale.clinical
+          ? "Awaiting acceptance"
+          : "Estimate",
+    ],
+    [
+      "Payment",
+      sale.paid === sale.total && !sale.paymentReview,
+      sale.paymentReview
+        ? money(sale.paid) + " · Review needed"
+        : money(sale.paid) + " of " + money(sale.total),
+    ],
+    [
+      "Stock",
+      sale.allocated,
+      sale.allocated ? "Allocated" : "Awaiting deposit",
+    ],
+    ["Preparation", sale.work, stage("work", sale.work)],
+    ["Quality", sale.quality, stage("quality", sale.quality)],
+  ];
+  const missing = checks.filter(([, ok]) => !ok);
+  return (
+    <div className="checks">
+      <div className="line-item">
+        <div>
+          <small>
+            Order #{sale.id.slice(0, 8)} · v{sale.version}
+          </small>
+          <h2>{orderStatus(sale)}</h2>
+        </div>
+        <div className="order-due">
+          <small>Balance</small>
+          <strong>{money(sale.total - sale.paid)}</strong>
+        </div>
+      </div>
+      <div className="check-grid">
+        {checks.map(([name, valid, note]) => (
+          <div key={name} data-current={valid}>
+            {valid ? <Check size={18} /> : <Clock3 size={17} />}
+            <div>
+              <b>{name}</b>
+              <small>{note}</small>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="check-note">
+        {sale.released || !missing.length ? (
+          <ShieldCheck size={20} />
+        ) : (
+          <LockKeyhole size={19} />
+        )}
+        {sale.released
+          ? "Collection completed."
+          : missing.length
+            ? "Release blocked. Outstanding checks include " +
+              missing.map(([name]) => name.toLowerCase()).join(", ") +
+              "."
+            : "Ready for pickup. Verify the customer’s single-use collection code at release."}
+      </div>
+      {children}
+      <button aria-expanded={history} onClick={() => setHistory(!history)}>
+        History
+      </button>
+      {history && (
+        <ol className="check-log">
+          {records
+            .filter((r) => r.kind !== "order")
+            .slice()
+            .reverse()
+            .map((r) => (
+              <li key={r.kind + r.version}>
+                <b>
+                  {r.kind} v{r.version}
+                </b>
+                <small>{new Date(r.at).toLocaleString()}</small>
+              </li>
+            ))}
+        </ol>
+      )}
+    </div>
+  );
+}
 const steps = [
   "Ready for pickup",
   "Prescription corrected",

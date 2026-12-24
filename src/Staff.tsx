@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Package, ClipboardCheck, UserRound, Clock } from "lucide-react";
 import { products, money, type Order } from "./data";
 import Frame from "./Frame";
+export {default as ClinicStaff} from './ClinicStaff'
 export default function Staff({
   orders,
   setOrders,

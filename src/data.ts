@@ -6,6 +6,10 @@ export type Product = {
   hex: string;
   price: number;
   stock: number;
+  lensWidthMm?: number;
+  bridgeMm?: number;
+  templeMm?: number;
+  progressive?: boolean;
   material: string;
 };
 export const products: Product[] = [

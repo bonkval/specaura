@@ -4,8 +4,8 @@ import type { Product } from "./data";
 import { fitFrameView } from "./frameFraming";
 let studio: ReturnType<typeof createStudio> | undefined;
 const cache = new Map<string, string>();
-export function framePreview(product: Product, flat: boolean) {
-  const key = product.id + ":" + flat;
+export function framePreview(product: Product, flat: boolean, blue = false) {
+  const key = product.id + ":" + flat + ":" + blue;
   if (cache.has(key)) return cache.get(key)!;
   if (!studio) {
     const canvas = document.createElement("canvas");
@@ -13,7 +13,7 @@ export function framePreview(product: Product, flat: boolean) {
     studio.renderer.setPixelRatio(1);
     studio.renderer.setSize(640, 280, false);
   }
-  const model = createFrameModel(product);
+  const model = createFrameModel(product, false, blue);
   const pivot = new THREE.Group();
   model.position.z = 38;
   pivot.add(model);

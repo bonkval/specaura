@@ -1,7 +1,14 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FaceLandmarker } from "@mediapipe/tasks-vision";
-import { Camera as CameraIcon, X } from "lucide-react";
+import {
+  Camera as CameraIcon,
+  Check,
+  X,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { products, type Product } from "./data";
+import { designName } from "./variants";
 import Frame from "./Frame";
 import { useDialog } from "./useDialog";
 import * as THREE from "three";
@@ -9,12 +16,20 @@ import TryOn3D from "./TryOn3D";
 import type { FramePose } from "./frames3d";
 import WindowControls from "./WindowControls";
 import { estimateFaceFit } from "./faceFit";
+import { createActor } from "xstate";
+import { guide, sample } from "../capture/guide";
 export default function Camera({
+  guided = false,
+  suggest,
   close,
   initialProduct,
+  previewDesigns,
 }: {
+  guided?: boolean;
+  suggest?: (label: string) => void;
   close: () => void;
   initialProduct?: Product;
+  previewDesigns?: Product[];
 }) {
   const [minimized, setMinimized] = useState(false),
     [zoomed, setZoomed] = useState(false);
@@ -36,7 +51,50 @@ export default function Camera({
     [loading, setLoading] = useState(false),
     [product, setProduct] = useState(initialProduct || products[0]),
     [fit, setFit] = useState(1);
+  const [flow] = useState(() => createActor(guide));
+  const [step, setStep] = useState("front");
+  const previews = previewDesigns ?? products;
+  const [first, setFirst] = useState(0);
+  const strip = useRef<HTMLDivElement>(null);
+  const pageSize = 4;
+  function browse(step: number) {
+    const next = (first + step * pageSize + previews.length) % previews.length;
+    setFirst(next);
+    if (strip.current) strip.current.scrollLeft = 0;
+  }
+  const [label, setLabel] = useState<string | null>(null);
+  useEffect(() => {
+    if (!guided) return;
+    const subscription = flow.subscribe((state) =>
+      setStep(String(state.value)),
+    );
+    flow.start();
+    let timer: number;
+    function reset() {
+      clearTimeout(timer);
+      timer = window.setTimeout(close, 120000);
+    }
+    function hidden() {
+      if (document.hidden) close();
+    }
+    reset();
+    document.addEventListener("visibilitychange", hidden);
+    window.addEventListener("pagehide", close);
+    window.addEventListener("pointerdown", reset);
+    window.addEventListener("keydown", reset);
+    return () => {
+      subscription.unsubscribe();
+      flow.stop();
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", hidden);
+      window.removeEventListener("pagehide", close);
+      window.removeEventListener("pointerdown", reset);
+      window.removeEventListener("keydown", reset);
+    };
+  }, []);
   function stop() {
+    flow.send({ type: "STOP" });
+    setLabel(null);
     generation.current++;
     cancelAnimationFrame(raf.current);
     stream.current?.getTracks().forEach((t) => t.stop());
@@ -60,6 +118,7 @@ export default function Camera({
     [],
   );
   async function start() {
+    flow.send({ type: "RETRY" });
     const token = ++generation.current;
     setLoading(true);
     setStatus("Starting camera…");
@@ -80,6 +139,7 @@ export default function Camera({
       if (!video.current) return;
       video.current.srcObject = media;
       await video.current.play();
+      if (token !== generation.current) return;
       if (video.current.parentElement)
         video.current.parentElement.style.aspectRatio = String(
           video.current.videoWidth / video.current.videoHeight,
@@ -129,14 +189,35 @@ export default function Camera({
               p.rotation.slerp(rotation, a);
               p.visible = true;
               tracked = true;
-              setStatus("Tracking active");
+              if (guided) {
+                const turn =
+                  Math.abs(points[1].x - (points[33].x + points[263].x) / 2) /
+                  Math.max(0.01, Math.abs(points[33].x - points[263].x));
+                if (turn < 0.12) flow.send({ type: "FRONT" });
+                if (turn > 0.24) flow.send({ type: "SIDE" });
+                const stage = flow.getSnapshot().value;
+                const tone = sample(v, points[50].x, points[50].y);
+                setLabel(tone);
+                setStatus(
+                  stage === "side"
+                    ? "Turn slightly to the side"
+                    : stage === "done" || stage === "manual"
+                      ? tone
+                        ? "Tracking active"
+                        : "Adjust lighting for color suggestions"
+                      : "Face the camera",
+                );
+              } else setStatus("Tracking active");
             } else {
               pose.current.visible = false;
               tracked = false;
+              setLabel(null);
+              flow.send({ type: "LOST" });
               setStatus("Face not found. Face the camera in even lighting.");
             }
           } catch {
             pose.current.visible = false;
+            setLabel(null);
             setStatus("Tracking paused. Stop and restart the camera.");
           }
         }
@@ -144,6 +225,7 @@ export default function Camera({
       };
       raf.current = requestAnimationFrame(tick);
     } catch (error) {
+      if (token !== generation.current) return;
       stop();
       setStatus(
         error instanceof DOMException && error.name === "NotAllowedError"
@@ -175,23 +257,30 @@ export default function Camera({
         aria-modal="true"
         aria-label="Virtual try-on"
       >
-        <header className="window-bar">
-          <WindowControls
-            name="try-on"
-            onClose={close}
-            onMinimize={() => {
-              stop();
-              setMinimized(true);
-            }}
-            onZoom={() => setZoomed(!zoomed)}
-            zoomed={zoomed}
-          />
-          <b>Fitting room</b>
-          <span className="camera-toolbar-end">
-            <CameraIcon size={15} />
-          </span>
-        </header>
-        <div className="camera-preview">
+        {guided ? (
+          <header className="guide-bar">
+            <b>Virtual fitting room</b>
+            <span>On-device preview</span>
+          </header>
+        ) : (
+          <header className="window-bar">
+            <WindowControls
+              name="try-on"
+              onClose={close}
+              onMinimize={() => {
+                stop();
+                setMinimized(true);
+              }}
+              onZoom={() => setZoomed(!zoomed)}
+              zoomed={zoomed}
+            />
+            <b>Fitting room</b>
+            <span className="camera-toolbar-end">
+              <CameraIcon size={15} />
+            </span>
+          </header>
+        )}
+        <div className="camera-preview" aria-busy={loading}>
           <div className="mirrored">
             <video ref={video} muted playsInline />
             {active && <TryOn3D product={product} pose={pose} fit={fit} />}
@@ -199,25 +288,92 @@ export default function Camera({
           {!active && (
             <div className="camera-intro">
               <CameraIcon size={40} />
-              <h2>Virtual try-on</h2>
+              <h2>{guided ? designName(product) : "Virtual try-on"}</h2>
+              {guided && (
+                <p>
+                  <i
+                    className="live-tint"
+                    style={{ backgroundColor: product.hex }}
+                  />{" "}
+                  {product.color} · Face the camera in even light.
+                </p>
+              )}
             </div>
           )}
-          <span className="camera-status" role="status">
-            {status}
-          </span>
+          {guided && active && (
+            <>
+              <div className="angle-progress" aria-label="Angle guide">
+                {step === "manual" ? (
+                  "Manual preview"
+                ) : (
+                  <>
+                    <span data-complete={step === "side" || step === "done"}>
+                      {step === "side" || step === "done" ? (
+                        <Check size={15} />
+                      ) : (
+                        "1"
+                      )}{" "}
+                      Front
+                    </span>
+                    <span data-complete={step === "done"}>
+                      {step === "done" ? <Check size={15} /> : "2"} Side
+                    </span>
+                  </>
+                )}
+              </div>
+              <div className="camera-status">
+                <span role="status">{status} </span>
+
+                <button onClick={() => flow.send({ type: "RETRY" })}>
+                  Retry
+                </button>
+                {step !== "manual" && step !== "done" && (
+                  <button onClick={() => flow.send({ type: "SKIP" })}>
+                    Skip angles
+                  </button>
+                )}
+                {label && (
+                  <button onClick={() => suggest?.(label)}>Use {label}</button>
+                )}
+              </div>
+            </>
+          )}
+          {!(guided && active) && (
+            <span className="camera-status" role="status">
+              {status}
+            </span>
+          )}
         </div>
-        <div className="frame-strip photobooth-filmstrip">
-          {products
+        {guided && (
+          <div className="camera-designs">
+            <small>Preview only · Your quote stays the same</small>
+            <div>
+              <button onClick={() => browse(-1)} aria-label="Previous designs">
+                <ChevronLeft size={16} />
+              </button>
+              <span aria-live="polite">
+                {first + 1}–{Math.min(first + pageSize, previews.length)} /{" "}
+                {previews.length}
+              </span>
+              <button onClick={() => browse(1)} aria-label="More designs">
+                <ChevronRight size={16} />
+              </button>
+            </div>
+          </div>
+        )}
+        <div ref={strip} className="frame-strip photobooth-filmstrip">
+          {(guided ? previews.slice(first, first + pageSize) : previews)
             .filter((p) => p.stock > 0)
             .map((p) => (
               <button
+                aria-pressed={p.id === product.id}
                 className={p.id === product.id ? "selected" : ""}
                 key={p.id}
                 onClick={() => setProduct(p)}
                 aria-label={`Try ${p.name}`}
               >
                 <Frame product={p} flat />
-                <span>{p.name}</span>
+                <span>{guided ? designName(p) : p.name}</span>
               </button>
             ))}
         </div>
@@ -240,7 +396,7 @@ export default function Camera({
             </span>
           </button>
           <div className="camera-fit">
-            <span>{product.name}</span>
+            <span>{guided ? designName(product) : product.name}</span>
             <div>
               <button
                 aria-label="Decrease frame size"
